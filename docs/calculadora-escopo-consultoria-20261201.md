@@ -23,4 +23,6 @@ Pedido de Rodrigo em 01/12/2026: adaptar a apresentação enviada anteriormente 
 
 ## Publicação
 
-Pendente de conclusão nesta etapa. Não considerar o build local como publicação.
+Publicação autorizada pelo pedido e confirmada em 01/12/2026: aplicação `24da2c0`, implantação `dpl_EHRrmvVyvts37HBtPCsruWKG3UUQ`, **Ready / Production**, com aliases `nacionalcon.com` e `www.nacionalcon.com`. URL da implantação: `https://diagnostico-de-risco-6m4hukytu-rodrigorico312s-projects.vercel.app`.
+
+O mesmo roteiro foi executado em `https://www.nacionalcon.com/caucu`: **PASS**, oito serviços, 1280/390/320 sem transbordamento, cópia e alternativa manual funcionando, valores conferidos, nenhum erro JavaScript ou envio de dados nos cenários. Não equivale a ensaio em aparelho físico/Safari.
