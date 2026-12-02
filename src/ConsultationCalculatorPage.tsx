@@ -3,6 +3,7 @@ import { PremiumFooter, PremiumHeader } from "./PremiumSite";
 import { usePageSeo } from "./usePageSeo";
 import { CONSULTATION_PRESETS, calculateConsultation, formatPricingMoney, formatPricingRevenue, formatPricingRevenueInput, validatePricingInput } from "./consultation-pricing";
 import "./consultation-calculator.css";
+import { CONSULTATION_SERVICES, CONSULTATION_SCOPE_NOTE, CONSULTATION_RENEWAL_NOTE, formatConsultationProposal } from "./consultation-scope";
 
 export default function ConsultationCalculatorPage() {
   usePageSeo({ path: "/caucu", title: "Calculadora de precificação da consultoria | Nacional Contabilidade", description: "Simule a entrada, as cinco parcelas mensais e o total da consultoria, com percentuais ajustáveis." });
@@ -13,6 +14,9 @@ export default function ConsultationCalculatorPage() {
   const [selectedPreset, setSelectedPreset] = useState<string | null>("baixa");
   const [highRates, setHighRates] = useState({ installmentPercent: "", entryPercent: "30" });
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [selectedServices, setSelectedServices] = useState<string[]>(CONSULTATION_SERVICES.map(service => service.id));
+  const [copyStatus, setCopyStatus] = useState("");
+  const [manualCopy, setManualCopy] = useState(false);
   const errors = {
     revenue: validatePricingInput(revenue, true),
     installment: validatePricingInput(installmentPercent),
@@ -20,6 +24,22 @@ export default function ConsultationCalculatorPage() {
   };
   const result = Object.values(errors).some(Boolean) ? null : calculateConsultation(revenue, installmentPercent, entryPercent);
   const touch = (key: string) => setTouched(previous => ({ ...previous, [key]: true }));
+  const proposalText = selectedServices.length ? formatConsultationProposal(clientCompany, selectedServices, result) : "";
+  const toggleService = (id: string) => {
+    setSelectedServices(previous => previous.includes(id) ? previous.filter(item => item !== id) : [...previous, id]);
+    setCopyStatus("");
+    setManualCopy(false);
+  };
+  const copyProposal = async () => {
+    try {
+      await navigator.clipboard.writeText(proposalText);
+      setCopyStatus("Texto copiado. Você pode colar no WhatsApp.");
+      setManualCopy(false);
+    } catch {
+      setManualCopy(true);
+      setCopyStatus("Selecione e copie o texto abaixo para enviar ao cliente.");
+    }
+  };
   const choosePreset = (preset: typeof CONSULTATION_PRESETS[number]) => {
     const rates = preset.id === "alta" ? highRates : preset;
     setSelectedPreset(preset.id);
@@ -116,6 +136,28 @@ export default function ConsultationCalculatorPage() {
             </div>
           </section>
         </div>
+        <section className="nc-pricing-scope" aria-labelledby="pricing-scope-title">
+          <h2 id="pricing-scope-title">O que será feito na empresa</h2>
+          <p>Selecione os serviços que entram na proposta deste cliente. O texto para envio acompanha sua seleção e os valores da simulação.</p>
+          <fieldset className="nc-pricing-services">
+            <legend>Serviços da consultoria financeira</legend>
+            {CONSULTATION_SERVICES.map(service => <label key={service.id} className="nc-pricing-service">
+              <input type="checkbox" checked={selectedServices.includes(service.id)} onChange={() => toggleService(service.id)} />
+              <span><strong>{service.title}</strong><span>{service.description}</span></span>
+            </label>)}
+          </fieldset>
+          <p className="nc-pricing-scope-note">{CONSULTATION_SCOPE_NOTE}</p>
+          <p className="nc-pricing-scope-note">{CONSULTATION_RENEWAL_NOTE}</p>
+          <div className="nc-pricing-copy-actions">
+            <button type="button" onClick={copyProposal} disabled={!selectedServices.length}>{result ? "Copiar proposta com valores" : "Copiar apresentação dos serviços"}</button>
+            <p role="status" aria-live="polite">{selectedServices.length ? copyStatus : "Selecione pelo menos um serviço para copiar a proposta."}</p>
+          </div>
+          <details className="nc-pricing-proposal" open={manualCopy || undefined}>
+            <summary>Ver texto para enviar ao cliente</summary>
+            <label htmlFor="pricing-proposal-text">Apresentação da proposta</label>
+            <textarea id="pricing-proposal-text" readOnly rows={14} value={proposalText} onFocus={event => event.currentTarget.select()} />
+          </details>
+        </section>
         <p className="nc-pricing-note">Percentuais ajustáveis para a sua simulação. Os valores são calculados nesta página, sem envio ao servidor.</p>
         <noscript><p>Ative o JavaScript do navegador para usar a calculadora.</p></noscript>
       </div>
