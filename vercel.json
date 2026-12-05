@@ -252,6 +252,10 @@
   ],
   "rewrites": [
     {
+      "source": "/emissor/",
+      "destination": "https://api.ogestordolucro.site/emissor/"
+    },
+    {
       "source": "/emissor/:path*",
       "destination": "https://api.ogestordolucro.site/emissor/:path*"
     },
