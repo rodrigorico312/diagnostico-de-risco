@@ -185,6 +185,16 @@
   ],
   "redirects": [
     {
+      "source": "/emissor",
+      "destination": "https://rodrigo-rsix.tail360e9b.ts.net/",
+      "permanent": false
+    },
+    {
+      "source": "/emissor/",
+      "destination": "https://rodrigo-rsix.tail360e9b.ts.net/",
+      "permanent": false
+    },
+    {
       "source": "/orientacao/abertura-cnpj-psicologia",
       "destination": "/blog/cnpj-para-psicologos",
       "permanent": true
