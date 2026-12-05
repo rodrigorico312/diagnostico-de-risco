@@ -1,0 +1,15 @@
+http:
+  routers:
+    nacional-emissor:
+      rule: "Host(`api.ogestordolucro.site`) && (Path(`/emissor`) || PathPrefix(`/emissor/`))"
+      priority: 110
+      entryPoints:
+        - websecure
+      service: nacional-emissor
+      tls:
+        certResolver: letsencrypt
+  services:
+    nacional-emissor:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8780"

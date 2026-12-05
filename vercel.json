@@ -186,12 +186,7 @@
   "redirects": [
     {
       "source": "/emissor",
-      "destination": "https://rodrigo-rsix.tail360e9b.ts.net/",
-      "permanent": false
-    },
-    {
-      "source": "/emissor/",
-      "destination": "https://rodrigo-rsix.tail360e9b.ts.net/",
+      "destination": "/emissor/",
       "permanent": false
     },
     {
@@ -256,6 +251,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/emissor/:path*",
+      "destination": "https://api.ogestordolucro.site/emissor/:path*"
+    },
     {
       "source": "/caucu",
       "destination": "/caucu/index.html"
