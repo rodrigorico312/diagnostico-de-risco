@@ -96,7 +96,7 @@ export default function AccessRequestPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "Solicitar acesso | Nacional Contabilidade";
+    document.title = "Solicitar acesso | Polla Coelho Contabilidade Boutique";
     return () => {
       document.title = previousTitle;
     };
@@ -127,9 +127,9 @@ export default function AccessRequestPage() {
 
     const relationship = form.profile === "cliente"
       ? "Já sou cliente e preciso solicitar ou recuperar meu acesso."
-      : "Ainda não sou cliente e quero conhecer a Nacional Contabilidade.";
+      : "Ainda não sou cliente e quero conhecer a Polla Coelho Contabilidade Boutique.";
     const message = [
-      "Olá, vim pelo site da Nacional Contabilidade.",
+      "Olá, vim pelo site da Polla Coelho Contabilidade Boutique.",
       relationship,
       `Nome: ${form.name}`,
       `CPF/CNPJ: ${form.document}`,
@@ -154,7 +154,7 @@ export default function AccessRequestPage() {
             <p className="preview-kicker">Solicitação de acesso</p>
             <h1 id="request-title">Vamos identificar o melhor caminho para você.</h1>
             <p>
-              Informe seus dados para solicitar acesso como cliente ou iniciar uma conversa com a Nacional Contabilidade.
+              Informe seus dados para solicitar acesso como cliente ou iniciar uma conversa com a Polla Coelho Contabilidade Boutique.
             </p>
             <div className="access-request__security">
               <strong>Seus dados continuam protegidos.</strong>
@@ -250,7 +250,7 @@ export default function AccessRequestPage() {
 
             <button type="submit">Continuar pelo WhatsApp</button>
             <p className="access-request-form__footnote">
-              A Nacional confirma o vínculo e orienta os próximos passos pelo contato informado.
+              A Polla Coelho confirma o vínculo e orienta os próximos passos pelo contato informado.
             </p>
           </form>
         </div>

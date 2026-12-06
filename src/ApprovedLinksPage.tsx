@@ -40,7 +40,7 @@ export default function ApprovedLinksPage({
   renderIcon,
 }: ApprovedLinksPageProps) {
   useEffect(() => {
-    document.title = "Rodrigo Coelho | Nacional Contabilidade";
+    document.title = "Rodrigo Coelho | Polla Coelho Contabilidade Boutique";
   }, []);
 
   const requestLink = items.find((item) => item.kind === "request")!;
@@ -74,16 +74,16 @@ export default function ApprovedLinksPage({
 
   return (
     <main className="approved-links-page">
-      <section className="approved-links-shell" aria-label="Links da Nacional Contabilidade">
+      <section className="approved-links-shell" aria-label="Links da Polla Coelho Contabilidade Boutique">
         <div className="approved-links-arcs" aria-hidden="true" />
 
         <header className="approved-links-profile">
           <a
             className="approved-links-logo"
             href="/"
-            aria-label="Ir para o site da Nacional Contabilidade"
+            aria-label="Ir para o site da Polla Coelho Contabilidade Boutique"
           >
-            <img src="/nacional-contabilidade-logo-topbar.png" alt="Nacional Contabilidade" />
+            <img src="/assets/polla/logo-horizontal-marinho.svg" alt="Polla Coelho Contabilidade Boutique" />
           </a>
 
           <div className="approved-links-avatar-frame">
@@ -197,7 +197,7 @@ export default function ApprovedLinksPage({
         </section>
 
         <footer className="approved-links-footer">
-          <nav className="approved-links-footer__nav" aria-label="Outros canais da Nacional">
+          <nav className="approved-links-footer__nav" aria-label="Outros canais da Polla Coelho">
             {footerLinks.map((item) => (
               <a
                 href={item.href}

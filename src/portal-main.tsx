@@ -4,6 +4,7 @@ import ApprovedClientAccessPage from "./ApprovedClientAccessPage";
 import ClientPortalPage from "./ClientPortalPage";
 import ClientPasswordPage from "./ClientPasswordPage";
 import "./index.css";
+import "./polla-brand.css";
 
 const path = window.location.pathname.replace(/\/+$/, "");
 const Page = path === "/area-do-cliente/painel" ? ClientPortalPage :

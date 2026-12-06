@@ -9,6 +9,7 @@ import SearchLandingPage, { searchLandingPages } from "./SearchLandingPage";
 import ApprovedSwitchAccountantPage from "./ApprovedSwitchAccountantPage";
 import ApprovedLinksPage from "./ApprovedLinksPage";
 import { PremiumPage } from "./PremiumSite";
+import PollaMarketingPage, { consultingHref } from "./PollaMarketingPage";
 import { premiumMetadata } from "./premium-content";
 import ApprovedClientAccessPage from "./ApprovedClientAccessPage";
 import ClientPortalPage from "./ClientPortalPage";
@@ -26,6 +27,7 @@ import "./links-page.css";
 import ConsultationCalculatorPage from "./ConsultationCalculatorPage";
 
 const MeiGuidePage = lazy(() => import("./MeiGuidePage"));
+const PollaConsultingPreview = lazy(() => import("./PollaConsultingPreview"));
 
 const INSTAGRAM_URL = "https://www.instagram.com/rodrigospcoelho";
 const EMAIL = "rodrigorico312@gmail.com";
@@ -63,11 +65,11 @@ type LinkItem = {
 const linkTreeItems: LinkItem[] = [
   {
     title: "Solicitar atendimento",
-    text: "Conte sua situação para análise da Nacional",
+    text: "Conte sua situação para análise da Polla Coelho",
     href: buildServiceRequestUrl({ origem: "Pagina de links" }),
     kind: "request",
     featured: true,
-    ariaLabel: "Solicitar atendimento à Nacional Contabilidade",
+    ariaLabel: "Solicitar atendimento à Polla Coelho Contabilidade Boutique",
   },
   {
     title: "Trocar de contador",
@@ -94,7 +96,7 @@ const linkTreeItems: LinkItem[] = [
     kind: "tools",
   },
   {
-    title: "Blog da Nacional",
+    title: "Blog da Polla Coelho",
     text: "Conteúdos sobre CNPJ, impostos e rotina da empresa",
     href: "/blog",
     kind: "blog",
@@ -130,8 +132,8 @@ const linkTreeItems: LinkItem[] = [
     kind: "solutions",
   },
   {
-    title: "Site da Nacional",
-    text: "Conheça a Nacional Contabilidade",
+    title: "Site da Polla Coelho",
+    text: "Conheça a Polla Coelho Contabilidade Boutique",
     href: "/",
     kind: "site",
   },
@@ -148,7 +150,7 @@ const linkTreeItems: LinkItem[] = [
     text: EMAIL,
     href: `mailto:${EMAIL}`,
     kind: "email",
-    ariaLabel: "Enviar email para a Nacional Contabilidade",
+    ariaLabel: "Enviar email para a Polla Coelho Contabilidade Boutique",
   },
 ];
 
@@ -1268,10 +1270,10 @@ function BlogPage({ slug }: { slug?: string }) {
     : blogPosts;
 
   usePageSeo({
-    title: post ? `${post.title} | Blog Nacional Contabilidade` : "Blog | Nacional Contabilidade",
+    title: post ? `${post.title} | Blog Polla Coelho Contabilidade Boutique` : "Blog | Polla Coelho Contabilidade Boutique",
     description: post
       ? post.intro
-      : "Análises da Nacional Contabilidade sobre impostos, Simples Nacional, ICMS, CNPJ e decisões empresariais.",
+      : "Análises da Polla Coelho Contabilidade Boutique sobre impostos, Simples Nacional, ICMS, CNPJ e decisões empresariais.",
     path: post ? `/blog/${post.slug}` : "/blog",
   });
 
@@ -1306,7 +1308,7 @@ function BlogPage({ slug }: { slug?: string }) {
               <p className="editorial-article-hero__lead">{post.intro}</p>
               <div className="editorial-meta">
                 <span>{post.readTime} de leitura</span>
-                <span>Análise da Nacional Contabilidade</span>
+                <span>Análise da Polla Coelho Contabilidade Boutique</span>
               </div>
             </div>
           </header>
@@ -1365,7 +1367,7 @@ function BlogPage({ slug }: { slug?: string }) {
                 <h2>Quer entender como essa regra funciona na sua empresa?</h2>
               </div>
               <div>
-                <p>A Nacional analisa o contexto antes de indicar qualquer caminho tributário.</p>
+                <p>A Polla Coelho analisa o contexto antes de indicar qualquer caminho tributário.</p>
                 <a
                   className="preview-button preview-button--light"
                   href={buildServiceRequestUrl({ origem: `Blog - ${post.title}` })}
@@ -1463,7 +1465,7 @@ function BlogPage({ slug }: { slug?: string }) {
         <div className="preview-container editorial-blog-final__grid">
           <h2>Uma regra tributária só vira oportunidade quando faz sentido para a operação real.</h2>
           <div>
-            <p>A Nacional analisa documentos, atividade e contexto antes de indicar qualquer mudança.</p>
+            <p>A Polla Coelho analisa documentos, atividade e contexto antes de indicar qualquer mudança.</p>
             <a
               className="preview-button preview-button--primary"
               href={buildServiceRequestUrl({
@@ -1543,7 +1545,7 @@ function ResponsiveToolGroup({ group, index }: { group: ToolGroup; index: number
 
 function ToolsPage() {
   usePageSeo({
-    title: "Central do empresário | Nacional Contabilidade",
+    title: "Central do empresário | Polla Coelho Contabilidade Boutique",
     description: "Acesse consultas oficiais de CNPJ, Receita Federal, Simples Nacional, MEI, notas fiscais, SEFA Pará, eSocial e FGTS Digital.",
     path: "/ferramentas",
   });
@@ -1642,11 +1644,11 @@ function ToolsPage() {
       <section className="tools-editorial-final">
         <div className="preview-container tools-editorial-final__grid">
           <div>
-            <p className="preview-kicker">Apoio da Nacional</p>
+            <p className="preview-kicker">Apoio da Polla Coelho</p>
             <h2>Encontrou uma pendência e não sabe o próximo passo?</h2>
           </div>
           <div>
-            <p>Explique a situação. A Nacional organiza o diagnóstico antes de indicar qualquer correção.</p>
+            <p>Explique a situação. A Polla Coelho organiza o diagnóstico antes de indicar qualquer correção.</p>
             <a className="preview-button preview-button--light" href={toolsContactUrl}>
               Solicitar atendimento
             </a>
@@ -1661,7 +1663,7 @@ function ToolsPage() {
 
 function LinksPage() {
   useEffect(() => {
-    document.title = "Links | Nacional Contabilidade";
+    document.title = "Links | Polla Coelho Contabilidade Boutique";
   }, []);
 
   const featuredLink = linkTreeItems.find((item) => item.featured)!;
@@ -1702,10 +1704,10 @@ function LinksPage() {
   return (
     <main className="links-page">
       <div className="links-page__ledger" aria-hidden="true" />
-      <section className="links-shell" aria-label="Links da Nacional Contabilidade">
+      <section className="links-shell" aria-label="Links da Polla Coelho Contabilidade Boutique">
         <header className="links-header">
-          <a className="links-logo" href="/" aria-label="Ir para o site da Nacional Contabilidade">
-            <img src="/nacional-contabilidade-logo-topbar.png" alt="Nacional Contabilidade" />
+          <a className="links-logo" href="/" aria-label="Ir para o site da Polla Coelho Contabilidade Boutique">
+            <img src="/assets/polla/logo-horizontal-marinho.svg" alt="Polla Coelho Contabilidade Boutique" />
           </a>
           <span>Contabilidade consultiva</span>
         </header>
@@ -1719,7 +1721,7 @@ function LinksPage() {
             <p className="links-profile__eyebrow">Rodrigo Coelho • Contador</p>
             <h1>Contabilidade para colocar decisões no lugar.</h1>
             <p className="links-profile__bio">
-              Acesse os serviços, conteúdos e canais oficiais da Nacional Contabilidade.
+              Acesse os serviços, conteúdos e canais oficiais da Polla Coelho Contabilidade Boutique.
             </p>
             <div className="links-flags" aria-label="Atendimento no Pará e em todo o Brasil">
               <ParaFlag />
@@ -1754,7 +1756,7 @@ function LinksPage() {
         </section>
 
         <footer className="links-footer">
-          <a href="/">Nacional Contabilidade</a>
+          <a href="/">Polla Coelho Contabilidade Boutique</a>
           <p>{COMPANY_NAME} • CNPJ {CNPJ}</p>
         </footer>
       </section>
@@ -1772,7 +1774,7 @@ function SwitchAccountantPage() {
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
-    document.title = "Trocar de contador | Nacional Contabilidade";
+    document.title = "Trocar de contador | Polla Coelho Contabilidade Boutique";
   }, []);
 
   const updateField = (
@@ -1819,8 +1821,8 @@ function SwitchAccountantPage() {
   return (
     <main className="lead-page">
       <section className="lead-shell" aria-labelledby="troca-contador-title">
-        <a className="lead-logo" href="/links" aria-label="Voltar para os links da Nacional">
-          <img src="/nacional-contabilidade-logo-topbar.png" alt="Nacional Contabilidade" />
+        <a className="lead-logo" href="/links" aria-label="Voltar para os links da Polla Coelho">
+          <img src="/assets/polla/logo-horizontal-marinho.svg" alt="Polla Coelho Contabilidade Boutique" />
         </a>
 
         <div className="lead-heading">
@@ -1998,7 +2000,7 @@ function SwitchAccountantPage() {
 
           {submitStatus === "success" && (
             <p className="form-alert form-alert--success" role="status">
-              Recebemos suas informações. A Nacional Contabilidade vai entrar em
+              Recebemos suas informações. A Polla Coelho Contabilidade Boutique vai entrar em
               contato pelo WhatsApp informado.
             </p>
           )}
@@ -2040,7 +2042,7 @@ function BusinessAccountingPage() {
   const formStarted = useRef(false);
 
   useEffect(() => {
-    document.title = "Contabilidade para empresas | Nacional Contabilidade";
+    document.title = "Contabilidade para empresas | Polla Coelho Contabilidade Boutique";
   }, []);
 
   const updateField = (
@@ -2096,8 +2098,8 @@ function BusinessAccountingPage() {
   return (
     <main className="lead-page">
       <section className="lead-shell" aria-labelledby="contabilidade-empresas-title">
-        <a className="lead-logo" href="/links" aria-label="Voltar para os links da Nacional">
-          <img src="/nacional-contabilidade-logo-topbar.png" alt="Nacional Contabilidade" />
+        <a className="lead-logo" href="/links" aria-label="Voltar para os links da Polla Coelho">
+          <img src="/assets/polla/logo-horizontal-marinho.svg" alt="Polla Coelho Contabilidade Boutique" />
         </a>
 
         <div className="lead-heading">
@@ -2325,7 +2327,7 @@ function BusinessAccountingPage() {
 
           {submitStatus === "success" && (
             <p className="form-alert form-alert--success" role="status">
-              Solicitação recebida. A Nacional vai analisar as informações e,
+              Solicitação recebida. A Polla Coelho vai analisar as informações e,
               quando houver aderência, retornar com o serviço indicado,
               funcionamento e próximos passos. O envio não inicia consultoria
               ou análise técnica.
@@ -2360,7 +2362,6 @@ function BusinessAccountingPage() {
 
 export default function App({ initialPath }: { initialPath?: string } = {}) {
   const normalizedPath = (initialPath ?? window.location.pathname).replace(/\/+$/, "") || "/";
-  const isOfficialHomePage = normalizedPath === "/";
   const isPreviewHomePage = normalizedPath === "/preview/nova-home";
   const isPrivacyPolicyPage = normalizedPath === "/politica-de-privacidade";
   const isMeiGuidePage = normalizedPath === "/guia-mei";
@@ -2388,6 +2389,17 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
   }, [normalizedPath]);
 
   if (normalizedPath === "/caucu") return <ConsultationCalculatorPage />;
+  if (normalizedPath === "/" || normalizedPath === consultingHref) {
+    return <PollaMarketingPage consulting={normalizedPath === consultingHref} />;
+  }
+  if (import.meta.env.VITE_PREVIEW_MODE === "true" && (
+    normalizedPath === "/preview/polla-flowbite" || normalizedPath === "/preview/polla-flowbite/consultoria"
+  )) {
+    return <PollaMarketingPage consulting={normalizedPath.endsWith("/consultoria")} />;
+  }
+  if (import.meta.env.VITE_PREVIEW_MODE === "true" && normalizedPath === "/preview/consultoria-polla") {
+    return <Suspense fallback={<p role="status">Abrindo a prévia…</p>}><PollaConsultingPreview /></Suspense>;
+  }
   if (premiumMetadata[normalizedPath]) return <PremiumPage path={normalizedPath}/>;
 
   if (isMeiGuidePage) {
@@ -2401,10 +2413,6 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
         renderIcon={(kind) => <LinkIcon kind={kind} />}
       />
     );
-  }
-
-  if (isOfficialHomePage) {
-    return <PremiumPage />;
   }
 
   if (isPreviewHomePage) {
@@ -2471,9 +2479,9 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     <main className="site">
       <header className="topbar">
         <div className="container topbar__inner">
-          <a className="topbar__brand" href="#" aria-label="Nacional Contabilidade">
+          <a className="topbar__brand" href="#" aria-label="Polla Coelho Contabilidade Boutique">
             <span className="topbar__logo">
-              <img src="/nacional-contabilidade-logo-topbar.png" alt="" />
+              <img src="/assets/polla/logo-horizontal-marinho.svg" alt="" />
             </span>
           </a>
           <nav className="topbar__nav" aria-label="Navegação principal">
@@ -2505,7 +2513,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
               Contabilidade para colocar rotina, imposto e números no lugar.
             </h1>
             <p className="hero__subtitle">
-              A Nacional Contabilidade ajuda empresas a abrir, regularizar e
+              A Polla Coelho Contabilidade Boutique ajuda empresas a abrir, regularizar e
               manter a contabilidade em dia, com análise fiscal, tributária e
               financeira quando a operação pede mais atenção.
             </p>
@@ -2526,7 +2534,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             </div>
           </div>
 
-          <aside className="hero-panel" aria-label="Destaques da Nacional">
+          <aside className="hero-panel" aria-label="Destaques da Polla Coelho">
             <div className="hero-panel__header">
               <span className="flag-pair" aria-hidden="true">
                 <ParaFlag />
@@ -2694,7 +2702,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           <div className="inline-cta">
             <div>
               <strong>Quer ver todos os conteúdos?</strong>
-              <p>Acesse a área de blog da Nacional Contabilidade.</p>
+              <p>Acesse a área de blog da Polla Coelho Contabilidade Boutique.</p>
             </div>
             <a className="button button--inline" href="/blog">
               Ver blog
@@ -2760,14 +2768,14 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             />
           </div>
           <div className="about__content">
-            <h2 id="sobre-title">Nacional Contabilidade</h2>
+            <h2 id="sobre-title">Polla Coelho Contabilidade Boutique</h2>
             <p className="credential">
               Liderada por Rodrigo Coelho, contador, estrategista tributário e
               especialista em consultoria financeira para PMEs, compliance e
               reestruturação de negócios.
             </p>
             <p>
-              A Nacional Contabilidade é um escritório contábil com atuação em
+              A Polla Coelho Contabilidade Boutique é um escritório contábil com atuação em
               Santarém/PA e atendimento online para empresas do Pará e de todo
               o Brasil.
             </p>
@@ -2814,7 +2822,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             Quer parar de empurrar imposto, documento e rotina para depois?
           </h2>
           <p>
-            Fale com a Nacional Contabilidade e explique sua situação. Nossa
+            Fale com a Polla Coelho Contabilidade Boutique e explique sua situação. Nossa
             equipe vai avaliar o melhor caminho para abrir, regularizar ou
             acompanhar seu CNPJ.
           </p>

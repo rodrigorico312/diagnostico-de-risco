@@ -1,0 +1,53 @@
+.pc-hero {
+  background: var(--pc-structure);
+  border-bottom: 1px solid var(--pc-border);
+  padding-block: clamp(2.75rem, 6vw, 6rem);
+}
+
+.pc-hero-grid, .pc-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.pc-hero-grid { align-items: center; }
+.pc-overline { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--pc-muted); }
+.pc-hero-copy h1 { font-size: clamp(2.05rem, 4.35vw, 4.4rem); line-height: 1.08; margin: 1.15rem 0; }
+.pc-hero-copy .pc-hero-lead { max-width: 37rem; color: var(--pc-muted); font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.75; }
+.pc-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.25rem; margin-top: 1.7rem; }
+.pc-inline-link { color: var(--pc-navy); text-decoration: underline !important; text-underline-offset: .2em; }
+.pc-section { padding-block: clamp(2.8rem, 6.5vw, 6rem); }
+.pc-editorial-grid { grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); }
+.pc-editorial-grid h2 { font-size: clamp(1.6rem, 3vw, 2.8rem); }
+.pc-editorial-grid h2 + p { margin-top: .9rem; max-width: 27rem; color: var(--pc-muted); }
+.pc-service-list, .pc-method-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--pc-border); }
+.pc-service-list li, .pc-method-list li { border-bottom: 1px solid var(--pc-border); }
+.pc-service-list a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.3rem .25rem; color: var(--pc-navy); transition: background-color 140ms; }
+.pc-service-list a:hover { background: var(--pc-structure); }
+.pc-service-list h3, .pc-method-list h3 { font-family: var(--pc-sans); font-size: 1.13rem; font-weight: 600; }
+.pc-service-list p, .pc-method-list p { margin-top: .4rem; color: var(--pc-muted); font-size: .94rem; }
+.pc-secondary-links { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1.2rem; font-size: .84rem; }
+.pc-method { background: var(--pc-structure); }
+.pc-method-list li { padding: 1.3rem .25rem; }
+
+.pc-chart { min-width: 0; margin: 0; padding: clamp(1rem, 3vw, 2rem); background: #fff; border: 1px solid var(--pc-border); }
+.pc-chart figcaption h2 { margin: .45rem 0 .2rem; font-family: var(--pc-sans); font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 600; }
+.pc-chart figcaption p:last-child, .pc-chart-insight { color: var(--pc-muted); font-size: .83rem; }
+.pc-chart-controls { display: flex; gap: .35rem; flex-wrap: wrap; margin-block: 1rem; }
+.pc-chart-controls button { min-height: 44px; padding: .35rem .65rem; color: var(--pc-navy); background: #fff; border: 1px solid var(--pc-border); cursor: pointer; font-size: .84rem; }
+.pc-chart-controls button[aria-pressed="true"] { background: var(--pc-navy); color: #fff; border-color: var(--pc-navy); }
+.pc-chart-legend { display: flex; flex-wrap: wrap; gap: .9rem; font-size: .75rem; color: var(--pc-muted); margin-bottom: 1rem; }
+.pc-chart-legend span::before { content: ""; display: inline-block; vertical-align: middle; width: .9rem; margin-right: .35rem; border-top: 2px solid var(--pc-navy); }
+.pc-chart-legend .pc-legend-cost::before { border-top: 2px dashed #60728f; }
+.pc-chart-plot { width: 100%; height: clamp(10.5rem, 16vw, 13.25rem); }
+.pc-chart-placeholder { display: grid; place-items: center; color: var(--pc-muted); font-size: .85rem; text-align: center; }
+.pc-chart-controls button:disabled { opacity: .7; cursor: default; }
+.pc-chart .pc-chart-insight { margin-top: .65rem; }
+.pc-chart-details { margin-top: .8rem; font-size: .81rem; color: var(--pc-navy); }
+.pc-chart-details summary { cursor: pointer; text-decoration: underline; text-underline-offset: .16em; }
+.pc-chart-details table { width: 100%; border-collapse: collapse; margin-top: .5rem; text-align: left; }
+.pc-chart-details th, .pc-chart-details td { padding: .4rem .15rem; border-bottom: 1px solid var(--pc-border); }
+@media (max-width: 760px) {
+  .pc-hero-grid, .pc-editorial-grid { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
+  .pc-hero-actions { align-items: flex-start; flex-direction: column; }
+}

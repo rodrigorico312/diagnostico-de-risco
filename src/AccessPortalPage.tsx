@@ -18,7 +18,7 @@ const portalContent = {
   },
   equipe: {
     kicker: "Área da equipe",
-    title: "Acesso interno da Nacional Contabilidade.",
+    title: "Acesso interno da Polla Coelho Contabilidade Boutique.",
     lead: "Ambiente reservado para a equipe acompanhar rotinas, documentos e solicitações do escritório.",
     formLabel: "Acesso interno",
     formLead: "Entre com suas credenciais individuais.",
@@ -32,7 +32,7 @@ export default function AccessPortalPage({ portal }: AccessPortalPageProps) {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = `${content.kicker} | Nacional Contabilidade`;
+    document.title = `${content.kicker} | Polla Coelho Contabilidade Boutique`;
     return () => {
       document.title = previousTitle;
     };
@@ -56,7 +56,7 @@ export default function AccessPortalPage({ portal }: AccessPortalPageProps) {
             <p>{content.lead}</p>
             <div className="access-trust">
               <span aria-hidden="true" />
-              Ambiente exclusivo e protegido pela Nacional Contabilidade.
+              Ambiente exclusivo e protegido pela Polla Coelho Contabilidade Boutique.
             </div>
           </div>
 

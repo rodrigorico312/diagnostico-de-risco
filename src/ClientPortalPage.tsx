@@ -19,7 +19,7 @@ export default function ClientPortalPage() {
   const [revision, setRevision] = useState(0);
 
   useEffect(() => {
-    document.title = "Meu cadastro | Nacional Contabilidade";
+    document.title = "Meu cadastro | Polla Coelho Contabilidade Boutique";
     const controller = new AbortController();
     portalApi<{ email: string; companies: CompanySummary[] }>("me", undefined, controller.signal)
       .then((data) => { setEmail(data.email); setCompanies(data.companies); setSelected(data.companies[0]?.id || ""); })
@@ -91,18 +91,19 @@ export default function ClientPortalPage() {
   const visible = !leaving && snapshot?.company.id === selected ? snapshot : null;
   return <main className="client-portal">
     <header className="client-portal__header">
-      <a href="/" aria-label="Nacional Contabilidade — início"><img src="/nacional-contabilidade-logo-topbar.png" alt="Nacional Contabilidade" /></a>
+      <a href="/" aria-label="Polla Coelho Contabilidade Boutique — início"><img src="/assets/polla/logo-horizontal-marinho.svg" alt="Polla Coelho Contabilidade Boutique" /></a>
       <div><span>{leaving ? "" : email}</span><button onClick={logout} disabled={leaving && !error}>Sair</button></div>
     </header>
     <div className="client-portal__body">
       <p className="client-portal__eyebrow">ÁREA DO CLIENTE</p>
-      <h1>Sua empresa, em um só lugar.</h1>
+      <h1>Visão da empresa</h1>
+      {import.meta.env.VITE_PREVIEW_MODE === "true" && <p className="client-portal__notice">Demonstração com dados fictícios</p>}
       {error && <div className="client-portal__notice" role="alert">{error} <button onClick={() => window.location.reload()}>Tentar novamente</button></div>}
       {notice && <p className="client-portal__notice" role="status">{notice}</p>}
       {loading && <p role="status">Verificando seu acesso…</p>}
       {!loading && !error && !leaving && companies.length === 0 && <section className="client-portal__card">
         <h2>Seu acesso ainda não tem empresa vinculada</h2>
-        <p>A equipe da Nacional precisa conferir o cadastro e liberar sua empresa.</p>
+        <p>A equipe da Polla Coelho precisa conferir o cadastro e liberar sua empresa.</p>
         <a href="/solicitar-acesso?perfil=cliente">Solicitar vinculação</a>
       </section>}
       {companies.length > 0 && !leaving && <label className="client-portal__company-picker">Empresa

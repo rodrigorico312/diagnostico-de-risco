@@ -1,0 +1,8 @@
+/* Both participating public documents opt in at parse time. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 155ms;
+    animation-timing-function: ease-out;
+  }
+}

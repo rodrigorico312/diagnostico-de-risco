@@ -13,14 +13,16 @@ try {
   const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
   const paths = [...new Set([...Object.keys(premiumMetadata), ...additionalPublicPaths, ...sitemapPaths])];
   const template = await readFile("dist/index.html", "utf8");
+  const pageTransitionCss = await readFile("src/polla-page-transition.css", "utf8");
   const escape = v => v.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
-  const accounting = { "@context":"https://schema.org", "@type":"AccountingService", "@id":domain+"/#organization", name:"Nacional Contabilidade", legalName:"O Gestor do Lucro Consultoria Ltda.", url:domain+"/", telephone:"+55 93 99210-1980", email:"rodrigorico312@gmail.com", taxID:"62.560.654/0001-27", logo:domain+"/nacional-contabilidade-logo-topbar.png", areaServed:{"@type":"Country",name:"Brasil"}, address:{"@type":"PostalAddress",addressLocality:"Santarém",addressRegion:"PA",addressCountry:"BR"}, founder:{"@type":"Person",name:"Rodrigo Coelho",jobTitle:"Contador",identifier:"CRC/PA 024335"}, sameAs:["https://www.instagram.com/rodrigospcoelho"] };
+  const accounting = { "@context":"https://schema.org", "@type":"AccountingService", "@id":domain+"/#organization", name:"Polla Coelho Contabilidade Boutique", legalName:"O Gestor do Lucro Consultoria Ltda.", url:domain+"/", telephone:"+55 93 99210-1980", email:"rodrigorico312@gmail.com", taxID:"62.560.654/0001-27", logo:domain+"/assets/polla/logo-horizontal-marinho.svg", areaServed:{"@type":"Country",name:"Brasil"}, address:{"@type":"PostalAddress",addressLocality:"Santarém",addressRegion:"PA",addressCountry:"BR"}, founder:{"@type":"Person",name:"Rodrigo Coelho",jobTitle:"Contador",identifier:"CRC/PA 024335"}, sameAs:["https://www.instagram.com/rodrigospcoelho"] };
   for (const route of paths) {
     // This article is an existing independent static application with its own rewrite.
     if (route === "/blog/cnpj-para-psicologos") continue;
     const rendered = render(route), meta = rendered.metadata;
     let html=template.replace(/<title>.*?<\/title>/s,`<title>${escape(meta.title)}</title>`).replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/s,`<meta name="description" content="${escape(meta.description)}" />`).replace(/<link rel="canonical" href="[^"]*"\s*\/>/,`<link rel="canonical" href="${domain}${route}" />`);
     for (const [key,value] of Object.entries({"og:title":meta.title,"og:description":meta.description,"og:url":domain+route,"twitter:title":meta.title,"twitter:description":meta.description})) html=html.replace(new RegExp(`(<meta (?:name|property)="${key}" content=")[^"]*("\\s*/>)`),`$1${escape(value)}$2`);
+    html = html.replace("<!-- public-navigation-transition -->", `<style id="public-page-transition">${pageTransitionCss}</style>`);
     const structured = [accounting, { "@context":"https://schema.org", "@type":route==="/calculadora-mei" ? "WebApplication" : "WebPage", name:meta.title, description:meta.description, url:domain+route, inLanguage:"pt-BR", ...(route==="/calculadora-mei" ? { applicationCategory:"FinanceApplication",operatingSystem:"Any",isAccessibleForFree:true } : {}) }];
     html=html.replace(/<script type="application\/ld\+json">.*?<\/script>/s,`<script type="application/ld+json">${JSON.stringify(structured).replace(/</g,"\\u003c")}</script>`).replace('<div id="root"></div>',`<div id="root" data-route="${route}">${rendered.html}</div>`);
     // A private/local preview must not be indexed even if a static copy is shared.

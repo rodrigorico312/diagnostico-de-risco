@@ -20,6 +20,7 @@ function getOrCreateMeta(selector: string, attribute: "name" | "property", value
 }
 
 export function usePageSeo({ title, description, path, image }: PageSeo) {
+  title = title.replace(/\bNacional(?: Contabilidade)?$/i, "Polla Coelho");
   const capture = useContext(PageSeoCaptureContext);
   capture?.({ title, description, path, image });
   useEffect(() => {

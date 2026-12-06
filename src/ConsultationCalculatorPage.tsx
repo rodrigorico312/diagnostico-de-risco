@@ -6,7 +6,7 @@ import "./consultation-calculator.css";
 import { CONSULTATION_SERVICES, CONSULTATION_SCOPE_NOTE, CONSULTATION_RENEWAL_NOTE, formatConsultationProposal } from "./consultation-scope";
 
 export default function ConsultationCalculatorPage() {
-  usePageSeo({ path: "/caucu", title: "Calculadora de precificação da consultoria | Nacional Contabilidade", description: "Simule a entrada, as cinco parcelas mensais e o total da consultoria, com percentuais ajustáveis." });
+  usePageSeo({ path: "/caucu", title: "Calculadora de precificação da consultoria | Polla Coelho Contabilidade Boutique", description: "Simule a entrada, as cinco parcelas mensais e o total da consultoria, com percentuais ajustáveis." });
   const [revenue, setRevenue] = useState("");
   const [clientCompany, setClientCompany] = useState("");
   const [installmentPercent, setInstallmentPercent] = useState<string>(CONSULTATION_PRESETS[0].installmentPercent);

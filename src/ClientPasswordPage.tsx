@@ -7,7 +7,7 @@ export default function ClientPasswordPage() {
   const [message, setMessage] = useState("Verificando o link de acesso…");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    document.title = "Definir senha | Nacional Contabilidade";
+    document.title = "Definir senha | Polla Coelho Contabilidade Boutique";
     const controller = new AbortController();
     portalApi("me", undefined, controller.signal).then(() => { setReady(true); setMessage(""); })
       .catch((error) => { if (!controller.signal.aborted) setMessage(error.message); });
@@ -30,7 +30,7 @@ export default function ClientPasswordPage() {
     finally { setBusy(false); }
   }
   return <main className="client-portal"><div className="client-portal__body client-portal__password">
-    <a href="/"><img width="210" src="/nacional-contabilidade-logo-topbar.png" alt="Nacional Contabilidade" /></a>
+    <a href="/"><img width="210" src="/assets/polla/logo-horizontal-marinho.svg" alt="Polla Coelho Contabilidade Boutique" /></a>
     <section className="client-portal__card"><h1>Definir sua senha</h1>
       <p>Use uma senha exclusiva com pelo menos 12 caracteres.</p>
       {message && <p role="status">{message}</p>}

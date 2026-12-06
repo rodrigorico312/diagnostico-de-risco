@@ -101,7 +101,7 @@ export default function ApprovedSwitchAccountantPage() {
   const formStarted = useRef(false);
 
   useEffect(() => {
-    document.title = "Trocar de contador | Nacional Contabilidade";
+    document.title = "Trocar de contador | Polla Coelho Contabilidade Boutique";
   }, []);
 
   const updateField = (field: keyof FormData, value: string) => {
@@ -189,11 +189,11 @@ export default function ApprovedSwitchAccountantPage() {
           <a
             className="approved-switch-logo"
             href="/links"
-            aria-label="Voltar para os links da Nacional"
+            aria-label="Voltar para os links da Polla Coelho"
           >
             <img
-              src="/nacional-contabilidade-logo-topbar.png"
-              alt="Nacional Contabilidade"
+              src="/assets/polla/logo-horizontal-marinho.svg"
+              alt="Polla Coelho Contabilidade Boutique"
             />
           </a>
 
@@ -202,7 +202,7 @@ export default function ApprovedSwitchAccountantPage() {
               Troque de contador sem parar a rotina da sua empresa.
             </h1>
             <p>
-              Conte o que está acontecendo. A Nacional analisa as informações
+              Conte o que está acontecendo. A Polla Coelho analisa as informações
               para verificar a aderência e orientar os próximos passos comerciais.
             </p>
           </div>
@@ -248,7 +248,7 @@ export default function ApprovedSwitchAccountantPage() {
                 <span aria-hidden="true">✓</span>
                 <h3>Informações recebidas.</h3>
                 <p>
-                  A Nacional vai analisar as informações para verificar a aderência
+                  A Polla Coelho vai analisar as informações para verificar a aderência
                   e indicar o serviço, o funcionamento e os próximos passos.
                 </p>
                 <strong>O envio não representa início de diagnóstico ou análise técnica.</strong>

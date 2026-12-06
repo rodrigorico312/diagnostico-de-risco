@@ -23,7 +23,12 @@ const initial = (): Form => {
 type CnpjChoice = "informar" | "nao-sei" | "sem-cnpj";
 type Company = NonNullable<ReturnType<typeof pickCompanyRegistry>>;
 type Lookup = { status: "idle" | "loading" | "success" | "error"; company?: Company };
-const stepTitles = ["Primeiro, como falar com você?", "Agora, um pouco da empresa.", "Vamos identificar sua empresa.", "Qual é o seu próximo passo?"];
+const steps = [
+  { label: "Contato", title: "Como podemos falar com você?" },
+  { label: "Empresa", title: "Como funciona sua empresa?" },
+  { label: "CNPJ", title: "Identificação da empresa" },
+  { label: "Pedido", title: "O que você precisa resolver?" },
+];
 
 export default function QualifiedRequestForm() {
   const [form, setForm] = useState<Form>(initial);
@@ -37,7 +42,7 @@ export default function QualifiedRequestForm() {
   const cnpj = normalizeCnpj(form.cnpj);
   const company = cnpjChoice === "informar" && lookup.company?.cnpj === cnpj ? lookup.company : undefined;
   const confirmedCompany = confirmed ? company : undefined;
-  usePageSeo({ title: "Diagnóstico inicial gratuito | Nacional Contabilidade", description: "Apresente o cenário da sua empresa para uma avaliação inicial gratuita. Atendimento da Nacional em Santarém-PA e para todo o Brasil.", path: "/solicitar-atendimento" });
+  usePageSeo({ title: "Solicitar atendimento | Polla Coelho", description: "Conte o que sua empresa precisa resolver e receba orientação sobre o primeiro passo. Atendimento em Santarém e em todo o Brasil.", path: "/solicitar-atendimento" });
 
   useEffect(() => {
     if (step !== 3 || cnpjChoice !== "informar" || !isValidCnpj(cnpj)) return;
@@ -115,10 +120,16 @@ export default function QualifiedRequestForm() {
   };
 
   return <div className="nc-site nc-request"><PremiumHeader/><main id="conteudo"><div className="nc-container nc-request-layout">
-    <aside><h1>Solicite seu<br/>diagnóstico <em>gratuito.</em></h1><p>Conte um pouco sobre seu negócio. A equipe fará uma avaliação preliminar e indicará o próximo passo.</p><div className="nc-request-scope"><Icon name="shield"/><p>Orientação inicial sobre as informações enviadas. Análises detalhadas e execução têm escopo e contratação próprios.</p></div></aside>
-    <form className="nc-request-form" onSubmit={submit} onFocusCapture={() => { if (!started.current) { started.current = true; trackLeadEvent("form_start", { form_id: "solicitar_atendimento" }); } }}>
-      <div className="nc-request-progress"><span>ETAPA {step} DE 4</span></div><div className="nc-request-progress-bars" aria-hidden="true">{[1,2,3,4].map(n => <i className={n <= step ? "active" : ""} key={n}/>)}</div>
-      <h2 ref={heading} tabIndex={-1}>{status === "success" ? "Solicitação recebida." : stepTitles[step - 1]}</h2>
+    <div className="nc-request-intro">
+      <h1>{diagnostic ? "Diagnóstico inicial gratuito" : "Solicitar atendimento"}</h1>
+      <p>Conte o que acontece na sua empresa para a equipe orientar por onde começar.</p>
+      <a href="/area-do-cliente">Já é cliente? Acesse sua área</a>
+    </div>
+    <form className="nc-request-form" onSubmit={submit} aria-labelledby="nc-request-step" aria-busy={status === "sending"} onFocusCapture={() => { if (!started.current) { started.current = true; trackLeadEvent("form_start", { form_id: "solicitar_atendimento" }); } }}>
+      {status !== "success" && <ol className="nc-request-steps" aria-label={`Etapa ${step} de ${steps.length}`}>
+        {steps.map(({ label }, index) => <li key={label} className={index < step ? "is-reached" : undefined} aria-current={index === step - 1 ? "step" : undefined}>{label}</li>)}
+      </ol>}
+      <h2 id="nc-request-step" ref={heading} tabIndex={-1}>{status === "success" ? "Solicitação recebida" : steps[step - 1].title}</h2>
       {status === "success" ? <div className="nc-request-success" role="status"><Icon name="check"/><p>O recebimento foi confirmado. A equipe vai analisar as informações e entrar em contato para a orientação inicial.</p><p>O envio não inicia serviços pagos. Se houver necessidade de trabalho adicional, você receberá uma proposta antes de contratar.</p><a className="nc-button" href="/">Voltar ao início</a></div> : <>
         <div className="nc-fields">
           {step === 1 && <>
@@ -169,5 +180,5 @@ export default function QualifiedRequestForm() {
         <p className="nc-form-privacy"><Icon name="lock"/> Sem compromisso de contratação.</p>
       </>}
     </form>
-  </div><div className="nc-container nc-request-client"><a href="/area-do-cliente">Já é cliente? Acesse sua área de atendimento</a></div></main><PremiumFooter/></div>;
+  </div></main><PremiumFooter/></div>;
 }

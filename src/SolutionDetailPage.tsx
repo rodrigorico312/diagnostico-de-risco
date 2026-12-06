@@ -28,7 +28,7 @@ export const solutionPages: Record<string, SolutionConfig> = {
     category: "Diagnóstico fiscal e cadastral",
     title: "Entenda o que está irregular antes de começar a corrigir.",
     lead:
-      "A Nacional levanta omissões, pendências, divergências e impedimentos para definir um plano de regularização compatível com a realidade da empresa.",
+      "A Polla Coelho levanta omissões, pendências, divergências e impedimentos para definir um plano de regularização compatível com a realidade da empresa.",
     context:
       "O diagnóstico é uma etapa técnica própria. Ele separa o que é cadastral, declaratório, fiscal e documental antes de qualquer transmissão, retificação ou promessa de resultado.",
     situations: [
@@ -59,7 +59,7 @@ export const solutionPages: Record<string, SolutionConfig> = {
     category: "Regularização empresarial",
     title: "Regularize CNPJ e inscrições com as pendências na ordem certa.",
     lead:
-      "A Nacional identifica por que a empresa está irregular e conduz as etapas cadastrais e fiscais compatíveis com o caso.",
+      "A Polla Coelho identifica por que a empresa está irregular e conduz as etapas cadastrais e fiscais compatíveis com o caso.",
     context:
       "CNPJ inapto, inscrição estadual irregular e impedimentos para emitir documentos podem ter causas diferentes. O trabalho começa pela identificação da origem, sem presumir que uma única transmissão resolverá tudo.",
     situations: [
@@ -82,7 +82,7 @@ export const solutionPages: Record<string, SolutionConfig> = {
     ],
     faqs: [
       { title: "Uma declaração atrasada regulariza o CNPJ imediatamente?", text: "Nem sempre. É necessário verificar todas as omissões e o tempo de processamento de cada sistema. Outras pendências podem permanecer mesmo após uma transmissão." },
-      { title: "A Nacional garante o deferimento?", text: "Não. A Nacional organiza e conduz as providências contratadas, mas decisões cadastrais e fiscais dependem dos órgãos competentes e das informações apresentadas." },
+      { title: "A Polla Coelho garante o deferimento?", text: "Não. A Polla Coelho organiza e conduz as providências contratadas, mas decisões cadastrais e fiscais dependem dos órgãos competentes e das informações apresentadas." },
       { title: "É possível regularizar uma empresa que teve movimento?", text: "Sim, desde que a realidade da operação possa ser reconstruída e declarada com suporte documental. Movimento conhecido não deve ser tratado como período zerado." },
     ],
   },
@@ -90,7 +90,7 @@ export const solutionPages: Record<string, SolutionConfig> = {
     category: "Notificações e intimações",
     title: "Recebeu uma notificação? Organize o caso antes de responder.",
     lead:
-      "A Nacional analisa o documento, o prazo e as informações relacionadas para definir o suporte técnico e os próximos passos.",
+      "A Polla Coelho analisa o documento, o prazo e as informações relacionadas para definir o suporte técnico e os próximos passos.",
     context:
       "Avisos, termos de intimação, cobranças e autuações exigem leitura cuidadosa. A resposta adequada depende do órgão, do fato apontado, dos documentos disponíveis e do prazo em andamento.",
     situations: [
@@ -121,7 +121,7 @@ export const solutionPages: Record<string, SolutionConfig> = {
     category: "Regularização de obrigações",
     title: "Corrija omissões e períodos anteriores com base na operação real.",
     lead:
-      "A Nacional levanta as competências pendentes, verifica os documentos disponíveis e estrutura a regularização das obrigações contratadas.",
+      "A Polla Coelho levanta as competências pendentes, verifica os documentos disponíveis e estrutura a regularização das obrigações contratadas.",
     context:
       "Empresa sem movimento e empresa que operou sem escrituração exigem trabalhos diferentes. Declarações zeradas só são compatíveis com períodos efetivamente sem fatos a informar.",
     situations: [
@@ -145,14 +145,14 @@ export const solutionPages: Record<string, SolutionConfig> = {
     faqs: [
       { title: "Posso entregar tudo zerado para ativar o CNPJ?", text: "Somente quando o período foi efetivamente sem movimento e isso é compatível com os fatos disponíveis. Se houve atividade, a regularização precisa refletir a operação reconstruída." },
       { title: "A ausência de nota fiscal significa ausência de receita?", text: "Não necessariamente. Recebimentos, contratos, extratos e outros elementos podem demonstrar atividade. Cada entrada precisa ser identificada de acordo com sua natureza." },
-      { title: "E se não existirem documentos suficientes?", text: "A Nacional informa a limitação e não transmite informações sem suporte adequado. O cliente recebe orientação sobre o que precisa localizar ou esclarecer." },
+      { title: "E se não existirem documentos suficientes?", text: "A Polla Coelho informa a limitação e não transmite informações sem suporte adequado. O cliente recebe orientação sobre o que precisa localizar ou esclarecer." },
     ],
   },
   "abrir-ou-regularizar-empresa": {
     category: "Abertura e regularização",
     title: "Abra ou regularize sua empresa com o caminho definido.",
     lead:
-      "A Nacional define atividade, endereço, licenças, tributação e emissão de notas para o CNPJ começar — ou voltar a funcionar — com segurança.",
+      "A Polla Coelho define atividade, endereço, licenças, tributação e emissão de notas para o CNPJ começar — ou voltar a funcionar — com segurança.",
     context:
       "Esta solução reúne constituição, alterações e regularização. O ponto de partida muda conforme a empresa ainda vai nascer ou já possui cadastro, pendências e histórico.",
     situations: [
@@ -183,7 +183,7 @@ export const solutionPages: Record<string, SolutionConfig> = {
     category: "Transição contábil",
     title: "Troque de contador sem perder o controle da empresa.",
     lead:
-      "A Nacional organiza documentos, acessos e responsabilidades para a troca acontecer sem deixar a empresa no escuro.",
+      "A Polla Coelho organiza documentos, acessos e responsabilidades para a troca acontecer sem deixar a empresa no escuro.",
     context:
       "Trocar de contador não é apenas mudar quem envia as guias. É receber o histórico, conferir a situação atual e estabelecer uma nova rotina de comunicação e acompanhamento.",
     situations: [
@@ -205,7 +205,7 @@ export const solutionPages: Record<string, SolutionConfig> = {
       { title: "Continuidade das obrigações", text: "Planejamento para reduzir riscos durante a mudança de escritório." },
     ],
     faqs: [
-      { title: "Preciso avisar o contador atual antes?", text: "A transição exige comunicação profissional e organização da entrega de documentos. A Nacional orienta o momento e as informações necessárias." },
+      { title: "Preciso avisar o contador atual antes?", text: "A transição exige comunicação profissional e organização da entrega de documentos. A Polla Coelho orienta o momento e as informações necessárias." },
       { title: "Posso trocar mesmo com pendências?", text: "Sim. As pendências precisam ser identificadas e registradas para que o novo acompanhamento comece com prioridades claras." },
       { title: "A empresa fica sem atendimento durante a troca?", text: "O planejamento busca justamente evitar essa lacuna. Datas, competências e responsabilidades são alinhadas para preservar a continuidade." },
     ],
@@ -216,7 +216,7 @@ export const solutionPages: Record<string, SolutionConfig> = {
     category: "Revisão fiscal e tributária",
     title: "Revise impostos e riscos antes que um erro vire custo.",
     lead:
-      "A Nacional confere regime, notas e apurações para separar riscos, correções e oportunidades reais.",
+      "A Polla Coelho confere regime, notas e apurações para separar riscos, correções e oportunidades reais.",
     context:
       "Uma revisão responsável não começa prometendo economia. Começa confrontando documentos, atividade e tratamento fiscal para entender o que está correto e o que precisa ser ajustado.",
     situations: [
@@ -247,7 +247,7 @@ export const solutionPages: Record<string, SolutionConfig> = {
     category: "Contábil e financeiro",
     title: "Organize pró-labore, lucros e números com segurança.",
     lead:
-      "A Nacional organiza caixa, contabilidade e retiradas para transformar movimentação em informação confiável.",
+      "A Polla Coelho organiza caixa, contabilidade e retiradas para transformar movimentação em informação confiável.",
     context:
       "Não basta olhar o saldo bancário. É preciso entender resultado, obrigações, retiradas, capital de giro e o que pode ser comprovado por meio da contabilidade.",
     situations: [
@@ -299,7 +299,7 @@ export default function SolutionDetailPage({ slug }: SolutionDetailPageProps) {
   });
 
   usePageSeo({
-    title: `${content.category} | Nacional Contabilidade`,
+    title: `${content.category} | Polla Coelho Contabilidade Boutique`,
     description: content.lead,
     path: `/solucoes/${slug}`,
   });
@@ -346,7 +346,7 @@ export default function SolutionDetailPage({ slug }: SolutionDetailPageProps) {
           <div className="preview-container solution-address-bridge__grid">
             <div>
               <p className="preview-kicker">Se você não tem endereço empresarial</p>
-              <h2 id="solution-address-title">A Nacional também disponibiliza endereço fiscal em Santarém.</h2>
+              <h2 id="solution-address-title">A Polla Coelho também disponibiliza endereço fiscal em Santarém.</h2>
             </div>
             <div>
               <p>
@@ -406,7 +406,7 @@ export default function SolutionDetailPage({ slug }: SolutionDetailPageProps) {
             <h2>Explique o momento da sua empresa.</h2>
           </div>
           <div>
-            <p>A Nacional avalia o contexto e indica a forma mais segura de conduzir esta solução.</p>
+            <p>A Polla Coelho avalia o contexto e indica a forma mais segura de conduzir esta solução.</p>
             <a className="preview-button preview-button--light" href={contactUrl}>Solicitar atendimento</a>
           </div>
         </div>

@@ -3,25 +3,7 @@ import "./approved-client-access-page.css";
 import { portalApi } from "./portal-api";
 
 const WHATSAPP_SUPPORT_URL =
-  "https://wa.me/5593992101980?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20para%20acessar%20a%20%C3%A1rea%20do%20cliente%20da%20Nacional%20Contabilidade.";
-
-const accessBenefits = [
-  {
-    number: "01",
-    title: "Acesso individual",
-    text: "Use somente as credenciais vinculadas à sua empresa.",
-  },
-  {
-    number: "02",
-    title: "Rotina centralizada",
-    text: "Consulte documentos e acompanhe solicitações em um só lugar.",
-  },
-  {
-    number: "03",
-    title: "Suporte da Nacional",
-    text: "Se precisar, nossa equipe ajuda você a recuperar o acesso.",
-  },
-];
+  "https://wa.me/5593992101980?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20para%20acessar%20a%20%C3%A1rea%20do%20cliente%20da%20Polla%20Coelho.";
 
 export default function ApprovedClientAccessPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -30,7 +12,7 @@ export default function ApprovedClientAccessPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "Área do cliente | Nacional Contabilidade";
+    document.title = "Área do cliente | Polla Coelho Contabilidade Boutique";
 
     return () => {
       document.title = previousTitle;
@@ -59,8 +41,8 @@ export default function ApprovedClientAccessPage() {
     <main className="approved-client-access">
       <header className="approved-client-access__header">
         <div className="approved-client-access__container approved-client-access__header-inner">
-          <a className="approved-client-access__logo" href="/" aria-label="Nacional Contabilidade — início">
-            <img src="/nacional-contabilidade-logo-topbar.png" alt="Nacional Contabilidade" />
+          <a className="approved-client-access__logo" href="/" aria-label="Polla Coelho Contabilidade Boutique — início">
+            <img src="/assets/polla/logo-horizontal-marinho.svg" alt="Polla Coelho Contabilidade Boutique" />
           </a>
           <a
             className="approved-client-access__support-link"
@@ -80,31 +62,16 @@ export default function ApprovedClientAccessPage() {
             <a className="approved-client-access__back" href="/">
               <span aria-hidden="true">←</span> Voltar para o site
             </a>
-            <p className="approved-client-access__eyebrow">Área do cliente</p>
-            <h1 id="client-access-title">Sua empresa organizada em um só acesso.</h1>
+            <h1 id="client-access-title">Área do cliente</h1>
             <p className="approved-client-access__lead">
               Entre com o e-mail cadastrado para consultar documentos,
               solicitações e informações da sua empresa.
             </p>
-
-            <div className="approved-client-access__benefits" aria-label="Informações sobre o acesso">
-              {accessBenefits.map((benefit) => (
-                <article key={benefit.number}>
-                  <span>{benefit.number}</span>
-                  <div>
-                    <strong>{benefit.title}</strong>
-                    <p>{benefit.text}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
           </div>
 
           <div className="approved-client-access__panel">
             <div className="approved-client-access__panel-heading">
-              <p>Acesso reservado</p>
               <h2>Entrar na área do cliente</h2>
-              <span>Informe suas credenciais individuais.</span>
             </div>
 
             <form className="approved-client-access__form" onSubmit={handleSubmit} aria-busy={busy}>
@@ -139,7 +106,7 @@ export default function ApprovedClientAccessPage() {
               />
 
               <button className="approved-client-access__submit" type="submit" disabled={busy}>
-                {busy ? "Aguarde…" : "Entrar"} <span aria-hidden="true">→</span>
+                {busy ? "Aguarde…" : "Entrar"}
               </button>
 
               {notice && (
@@ -148,9 +115,12 @@ export default function ApprovedClientAccessPage() {
                 </p>
               )}
             </form>
-            <a className="approved-client-access__recover" href={WHATSAPP_SUPPORT_URL} target="_blank" rel="noreferrer">
-              Esqueci minha senha — falar com a Nacional
-            </a>
+            <div className="pc-client-access-links">
+              <a href={WHATSAPP_SUPPORT_URL} target="_blank" rel="noreferrer">Esqueci minha senha</a>
+              {import.meta.env.VITE_PREVIEW_MODE === "true" && (
+                <a href="/area-do-cliente/painel">Ver demonstração do painel</a>
+              )}
+            </div>
 
             <div className="approved-client-access__paths">
               <a href={WHATSAPP_SUPPORT_URL} target="_blank" rel="noreferrer">
@@ -159,7 +129,7 @@ export default function ApprovedClientAccessPage() {
               </a>
               <a href="/solicitar-atendimento?origem=Area%20do%20cliente">
                 <span>Ainda não é cliente</span>
-                <strong>Conhecer a Nacional</strong>
+                <strong>Solicitar atendimento</strong>
               </a>
             </div>
 
@@ -172,7 +142,7 @@ export default function ApprovedClientAccessPage() {
 
       <footer className="approved-client-access__footer">
         <div className="approved-client-access__container">
-          <span>© 2026 Nacional Contabilidade</span>
+          <span>© 2026 Polla Coelho Contabilidade Boutique</span>
           <span>CRC/PA 024335 · CNPJ 62.560.654/0001-27</span>
           <a href="/politica-de-privacidade">Política de Privacidade</a>
         </div>

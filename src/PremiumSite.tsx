@@ -3,12 +3,13 @@ import { usePageSeo } from "./usePageSeo";
 import { trackLeadEvent } from "./analytics";
 import { calculateMei, formatMoney, formatMoneyInput, MEI_REVIEW_DATE, MEI_SOURCES, MEI_YEARS, parseMoney } from "./mei-calculator";
 import { meiFaqs, premiumMetadata, premiumServices, serviceDetails } from "./premium-content";
+import PollaHome from "./PollaHome";
 import NacionalFooter from "./NacionalFooter";
 import "./premium-site.css";
 import "./nacional-approved.css";
 
 export const diagnosticUrl = (source = "Site") => `/solicitar-atendimento?${new URLSearchParams({ diagnostico: "inicial", origem: source })}`;
-const whatsappUrl = (subject: string) => `https://wa.me/5593992101980?text=${encodeURIComponent(`Olá! Vim pelo site da Nacional e gostaria de orientação sobre ${subject}. Posso informar minha atividade, cidade e principal dúvida para a triagem inicial.`)}`;
+const whatsappUrl = (subject: string) => `https://wa.me/5593992101980?text=${encodeURIComponent(`Olá! Vim pelo site da Polla Coelho e gostaria de orientação sobre ${subject}. Posso informar minha atividade, cidade e principal dúvida para a triagem inicial.`)}`;
 
 export function Icon({ name = "building", className = "" }: { name?: string; className?: string }) {
   const paths: Record<string, ReactNode> = {
@@ -34,9 +35,8 @@ const menuItems = [
   { name: "Conteúdos", href: "/conteudos-e-ferramentas" },
 ];
 
-export function PremiumHeader() {
+export function PremiumHeader({ homeHref = "/" }: { homeHref?: string } = {}) {
   const [open, setOpen] = useState(false);
-  const [paused, setPaused] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const main = document.querySelector("main");
@@ -49,30 +49,25 @@ export function PremiumHeader() {
   }, [open]);
   return <>
     <a className="nc-skip" href="#conteudo">Pular para o conteúdo</a>
-    <div className={`nc-announcement${paused ? " is-paused" : ""}`}>
-      <span className="nc-sr-only">Contabilidade para empresas em crescimento</span>
-      <div className="nc-marquee" aria-hidden="true"><div className="nc-marquee-track">{[0,1].map(group => <div className="nc-marquee-group" key={group}>{[0,1,2,3].map(item => <span key={item}>Contabilidade para empresas em crescimento<i/></span>)}</div>)}</div></div>
-      <button className="nc-marquee-control" type="button" aria-label={paused ? "Retomar movimento da faixa" : "Pausar movimento da faixa"} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? <span aria-hidden="true">▶</span> : <span aria-hidden="true">Ⅱ</span>}</button>
-    </div>
     <header className="nc-header">
       <div className="nc-container nc-header-inner">
-        <a className="nc-logo" href="/" aria-label="Nacional Contabilidade — início">
-          <img src="/nacional-contabilidade-logo-topbar.png" width="250" height="64" alt="Nacional Contabilidade" />
+        <a className="nc-logo" href={homeHref} aria-label="Polla Coelho Contabilidade Boutique — início">
+          <img src="/assets/polla/logo-horizontal-marinho.svg" width="1428" height="348" alt="Polla Coelho Contabilidade Boutique" />
         </a>
         <button className="nc-menu-button" type="button" aria-expanded={open} aria-controls="nc-navigation" aria-label={open ? "Fechar menu" : "Abrir menu"} ref={menuButton} onClick={() => setOpen(!open)}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">{open ? <path d="m6 6 12 12M6 18 18 6"/> : <path d="M4 7h16M4 12h16M4 17h16"/>}</svg>
         </button>
         <nav id="nc-navigation" className={`nc-nav${open ? " is-open" : ""}`} aria-label="Navegação principal" onClick={event => { if ((event.target as Element).closest("a")) setOpen(false); }}>
-          <ul className="nt-nav-links">{menuItems.map(item => <li key={item.href}><a href={item.href}>{item.name}</a></li>)}</ul>
-          <div className="nt-nav-actions"><a className="nt-client-access" href="/area-do-cliente">Área do cliente</a><a className="nc-button nc-button-small" href={diagnosticUrl("Navegação")}>Fale com a Nacional</a></div>
+          <ul className="nt-nav-links">{menuItems.map(item => <li key={item.href}><a href={item.href === "/#solucoes" ? `${homeHref}#solucoes` : item.href}>{item.name}</a></li>)}</ul>
+          <div className="nt-nav-actions"><a className="nt-client-access" href="/area-do-cliente">Área do cliente</a><a className="nc-button nc-button-small" href={diagnosticUrl("Navegação")}>Solicitar atendimento</a></div>
         </nav>
       </div>
     </header>
   </>;
 }
 
-export function PremiumFooter({ showCta = false }: { showCta?: boolean }) {
-  return <><NacionalFooter diagnosticHref={showCta ? diagnosticUrl("Rodapé") : undefined}/><a className="nc-whatsapp-float" href={whatsappUrl("minha empresa")} aria-label="Conversar com a Nacional no WhatsApp"><Icon name="whatsapp"/><span className="nc-wa-caption" aria-hidden="true">Fale com a Nacional</span></a></>;
+export function PremiumFooter({ showCta = false, homeHref }: { showCta?: boolean; homeHref?: string }) {
+  return <><NacionalFooter diagnosticHref={showCta ? diagnosticUrl("Rodapé") : undefined} homeHref={homeHref}/><a className="nc-whatsapp-float" href={whatsappUrl("minha empresa")} aria-label="Conversar com a Polla Coelho no WhatsApp"><Icon name="whatsapp"/><span className="nc-wa-caption" aria-hidden="true">Solicitar atendimento</span></a></>;
 }
 
 function Actions({ source = "Página inicial", calculator = false }: { source?: string; calculator?: boolean }) {
@@ -90,31 +85,6 @@ function Process() {
     ["Você escolhe com a proposta em mãos", "Você conhece os serviços indicados, o que está incluído e quanto custa antes de contratar."],
   ];
   return <section className="nc-section nc-process" id="como-funciona"><div className="nc-container"><h2>Clareza antes de contratar.</h2><ol className="nc-steps">{steps.map(([title,text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol></div></section>;
-}
-
-function GrowthVisual() {
-  return <div className="nc-growth-art" aria-label="Seu começo como MEI, seu próximo passo de estruturação e seu novo momento com a Nacional">
-    <div className="nc-art-grid" aria-hidden="true"/><div className="nc-art-orbit" aria-hidden="true"/>
-    <svg viewBox="0 0 520 210" className="nc-growth-line" aria-hidden="true"><defs><linearGradient id="line-gold"><stop stopColor="#8c7748"/><stop offset="1" stopColor="#ead9aa"/></linearGradient></defs><path d="M22 186H500M22 126H500M22 66H500" stroke="white" strokeOpacity=".08"/><path d="M30 179C104 179 100 146 162 144S215 124 254 123 321 92 351 92 420 32 482 25" fill="none" stroke="url(#line-gold)" strokeWidth="3"/><circle cx="30" cy="179" r="5" fill="#C2A65C"/><circle cx="254" cy="123" r="5" fill="#C2A65C"/><circle cx="482" cy="25" r="7" fill="#ead9aa"/></svg>
-    <div className="nc-art-stages"><span>Seu começo<strong>MEI</strong></span><span>Seu próximo passo<strong>Estruturação</strong></span><span>Seu novo momento<strong>Com a Nacional</strong></span></div>
-  </div>;
-}
-
-function Home() {
-  return <>
-    <section className="nc-hero nc-home-hero"><div className="nc-container nc-home-hero-grid">
-      <div className="nc-hero-heading"><h1>Sua empresa cresceu.<br/>É hora de dar<br/><em>o próximo passo.</em></h1></div>
-      <div className="nc-home-story"><GrowthVisual/>
-        <div className="nc-hero-copy"><p>Da evolução do MEI à contabilidade da sua empresa: orientação próxima para organizar os números e decidir com mais clareza.</p><Actions/></div>
-      </div>
-    </div></section>
-    <section className="nc-section" id="solucoes"><div className="nc-container"><div className="nc-section-heading"><h2>Escolha a contabilidade para<br/>o momento da sua empresa.</h2><p>Reconheça seu cenário e conheça o acompanhamento que faz sentido para o seu negócio.</p></div><div className="nc-services">{premiumServices.map(s => <a className="nc-service" href={s.href} key={s.number}><div><Icon name={s.icon}/><span>{s.number}</span></div><h3>{s.title}</h3><p>{s.text}</p><span className="nc-service-link">Conhecer solução</span></a>)}</div></div></section>
-    <section className="nc-mei-feature"><div className="nc-container nc-feature-grid"><div><h2>Seu crescimento merece<br/>mais do que uma dúvida<br/><em>sobre o limite.</em></h2><p>Comece pelo faturamento. Compare suas receitas com o limite do MEI e entenda o que precisa de atenção antes de avaliar a transição.</p></div><a className="nc-calculator-teaser" href="/calculadora-mei"><div className="nc-teaser-label"><Icon name="calculator"/><span>FERRAMENTA GRATUITA</span></div><h3>Seu faturamento<br/>ainda cabe no MEI?</h3><p>Compare o que já faturou e o que prevê receber com o limite do seu ano.</p><div className="nc-teaser-scale" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><div className="nc-teaser-scale-label"><span>Receita acumulada</span><span>Limite do ano</span></div><span className="nc-text-link">Usar a calculadora</span></a></div></section>
-    <Process/>
-    <section className="nc-section nc-about" id="sobre"><div className="nc-container nc-about-refined"><h2>Atendimento próximo.<br/>Em todo o Brasil.</h2><div><p>A Nacional Contabilidade tem presença em Santarém, no Pará, e atende empresas de todo o Brasil de forma online.</p><p>Atendemos escritórios e grupos de advocacia, construção civil, reformas, marketing, atacado, consultorias, empresas de contabilidade e imobiliárias.</p><p>Começamos entendendo sua operação. Quando há necessidade de acompanhamento, você recebe uma proposta com escopo e valor antes de contratar.</p></div></div></section>
-    <Resources compact/>
-
-  </>;
 }
 
 function MeiLanding() {
@@ -163,5 +133,5 @@ function Service({ path }: { path: string }) {
 export function PremiumPage({ path = "/" }: { path?: string }) {
   const meta = premiumMetadata[path] || premiumMetadata["/"];
   usePageSeo({ ...meta, path });
-  return <div className="nc-site"><PremiumHeader/><main id="conteudo">{path === "/" ? <Home/> : path === "/mei-em-crescimento" ? <MeiLanding/> : path === "/calculadora-mei" ? <Calculator/> : path === "/conteudos-e-ferramentas" ? <><Resources/></> : <Service path={path}/>}</main><PremiumFooter showCta/></div>;
+  return <div className="nc-site"><PremiumHeader/><main id="conteudo">{path === "/" ? <PollaHome contactHref={diagnosticUrl("Página inicial")}/> : path === "/mei-em-crescimento" ? <MeiLanding/> : path === "/calculadora-mei" ? <Calculator/> : path === "/conteudos-e-ferramentas" ? <><Resources/></> : <Service path={path}/>}</main><PremiumFooter showCta/></div>;
 }

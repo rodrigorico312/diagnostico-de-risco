@@ -52,7 +52,7 @@ export const searchLandingPages: Record<string, SearchLandingConfig> = {
     ],
     faqs: [
       { title: "O atendimento é presencial?", text: "O atendimento da Nacional é 100% online, com reuniões agendadas e envio digital de documentos." },
-      { title: "A Nacional atende somente empresas de Santarém?", text: "Não. A base da Nacional está em Santarém, mas o atendimento contábil é realizado para empresas de todo o Brasil." },
+      { title: "A Polla Coelho atende somente empresas de Santarém?", text: "Não. A base da Nacional está em Santarém, mas o atendimento contábil é realizado para empresas de todo o Brasil." },
       { title: "É possível trocar de contador sem parar a empresa?", text: "Sim. A transição é planejada para reunir documentos, acessos, responsabilidades e pendências sem interromper a operação." },
     ],
     related: [
@@ -78,7 +78,7 @@ export const searchLandingPages: Record<string, SearchLandingConfig> = {
       { title: "Modelo da operação", text: "Entendemos o que será vendido, como a empresa receberá e onde funcionará." },
       { title: "CNAEs e licenças", text: "Selecionamos atividades e verificamos cadastros e autorizações relacionados ao caso." },
       { title: "Tributação inicial", text: "Comparamos possibilidades antes de iniciar o faturamento e a emissão de notas." },
-      { title: "Endereço empresarial", text: "Avaliamos o endereço informado ou a compatibilidade do endereço fiscal da Nacional." },
+      { title: "Endereço empresarial", text: "Avaliamos o endereço informado ou a compatibilidade do endereço fiscal da Polla Coelho." },
     ],
     deliveries: [
       { title: "Roteiro de constituição", text: "Documentos, etapas, custos públicos e dependências explicados antes do início." },
@@ -94,7 +94,7 @@ export const searchLandingPages: Record<string, SearchLandingConfig> = {
     related: [
       { label: "Endereço fiscal em Santarém", href: "/endereco-fiscal-santarem", text: "Compare planos com e sem necessidade de inscrição estadual." },
       { label: "Contabilidade em Santarém", href: "/contabilidade-em-santarem", text: "Conheça o acompanhamento mensal depois da abertura." },
-      { label: "Abertura e regularização", href: "/solucoes/abrir-ou-regularizar-empresa", text: "Veja o processo completo da Nacional." },
+      { label: "Abertura e regularização", href: "/solucoes/abrir-ou-regularizar-empresa", text: "Veja o processo completo da Polla Coelho." },
     ],
   },
   "/endereco-fiscal-para-prestadores-de-servicos": {
@@ -125,7 +125,7 @@ export const searchLandingPages: Record<string, SearchLandingConfig> = {
     faqs: [
       { title: "Qualquer prestador de serviços pode contratar?", text: "A contratação depende da análise da atividade e do modo de funcionamento. Algumas atividades exigem estrutura, licença ou endereço operacional específico." },
       { title: "O endereço fiscal é um escritório para atendimento?", text: "Não. A finalidade principal é cadastral e fiscal. O atendimento presencial ou uso operacional precisa ser avaliado separadamente." },
-      { title: "Posso receber correspondências?", text: "Sim, dentro das condições definidas no plano contratado e das regras de comunicação adotadas pela Nacional." },
+      { title: "Posso receber correspondências?", text: "Sim, dentro das condições definidas no plano contratado e das regras de comunicação adotadas pela Polla Coelho." },
     ],
     related: [
       { label: "Planos de endereço fiscal", href: "/endereco-fiscal-santarem", text: "Veja valores, condições e diferenças entre os planos." },
@@ -175,7 +175,7 @@ export const searchLandingPages: Record<string, SearchLandingConfig> = {
     title: "Endereço fiscal com inscrição estadual no Pará.",
     description: "Endereço fiscal em Santarém para empresas que precisam avaliar inscrição estadual no Pará, com análise de atividade, estrutura e documentação.",
     lead: "A operação e as exigências estaduais são analisadas antes da contratação.",
-    context: "A contratação depende da atividade, do fluxo de mercadorias e das exigências aplicáveis ao cadastro estadual. A Nacional analisa o caso antes de confirmar a modalidade adequada.",
+    context: "A contratação depende da atividade, do fluxo de mercadorias e das exigências aplicáveis ao cadastro estadual. A Polla Coelho analisa o caso antes de confirmar a modalidade adequada.",
     situations: [
       "A empresa venderá mercadorias e precisa solicitar inscrição estadual no Pará.",
       "O CNPJ de comércio online não terá loja aberta ao público.",
@@ -195,7 +195,7 @@ export const searchLandingPages: Record<string, SearchLandingConfig> = {
       { title: "Planos com antecedência", text: "Mensal de R$ 450; trimestral equivalente a R$ 420; semestral a R$ 400; anual a R$ 350 por mês, com períodos antecipados." },
     ],
     faqs: [
-      { title: "O endereço garante a aprovação da inscrição estadual?", text: "Não. O deferimento depende da análise do órgão competente e das condições da empresa. A Nacional organiza e acompanha o processo, mas não controla a decisão pública." },
+      { title: "O endereço garante a aprovação da inscrição estadual?", text: "Não. O deferimento depende da análise do órgão competente e das condições da empresa. A Polla Coelho organiza e acompanha o processo, mas não controla a decisão pública." },
       { title: "Por que essa modalidade tem valor diferente?", text: "Ela envolve análise, documentação e condições adicionais relacionadas à atividade comercial e ao cadastro estadual." },
       { title: "Os planos trimestral, semestral e anual são pagos mês a mês?", text: "Não. Os períodos com valor reduzido são pagos antecipadamente, conforme o prazo contratado." },
     ],
@@ -211,7 +211,7 @@ export default function SearchLandingPage({ path }: { path: string }) {
   const content = searchLandingPages[path] ?? searchLandingPages["/contabilidade-em-santarem"];
   const contactUrl = buildServiceRequestUrl({ origem: `Busca organica - ${path}` });
 
-  usePageSeo({ title: `${content.category} | Nacional Contabilidade`, description: content.description, path: content.path });
+  usePageSeo({ title: `${content.category} | Polla Coelho Contabilidade Boutique`, description: content.description, path: content.path });
 
   useEffect(() => {
     const script = document.createElement("script");
@@ -219,8 +219,8 @@ export default function SearchLandingPage({ path }: { path: string }) {
     script.text = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "ProfessionalService", name: "Nacional Contabilidade", url: "https://www.nacionalcon.com/", telephone: "+55 93 99210-1980", areaServed: ["Santarém", "Pará", "Brasil"] },
-        { "@type": "Service", name: content.category, description: content.description, url: `https://www.nacionalcon.com${content.path}`, provider: { "@type": "ProfessionalService", name: "Nacional Contabilidade" } },
+        { "@type": "ProfessionalService", name: "Polla Coelho Contabilidade Boutique", url: "https://www.nacionalcon.com/", telephone: "+55 93 99210-1980", areaServed: ["Santarém", "Pará", "Brasil"] },
+        { "@type": "Service", name: content.category, description: content.description, url: `https://www.nacionalcon.com${content.path}`, provider: { "@type": "ProfessionalService", name: "Polla Coelho Contabilidade Boutique" } },
         { "@type": "FAQPage", mainEntity: content.faqs.map((item) => ({ "@type": "Question", name: item.title, acceptedAnswer: { "@type": "Answer", text: item.text } })) },
       ],
     });
@@ -282,7 +282,7 @@ export default function SearchLandingPage({ path }: { path: string }) {
       <section className="solution-final">
         <div className="preview-container solution-final__grid">
           <div><p className="preview-kicker">Próximo passo</p><h2>Conte o que sua empresa precisa.</h2></div>
-          <div><p>A Nacional verifica o contexto e indica o caminho compatível com a sua operação.</p><a className="preview-button preview-button--light" href={contactUrl}>Solicitar atendimento</a></div>
+          <div><p>A Polla Coelho verifica o contexto e indica o caminho compatível com a sua operação.</p><a className="preview-button preview-button--light" href={contactUrl}>Solicitar atendimento</a></div>
         </div>
       </section>
 

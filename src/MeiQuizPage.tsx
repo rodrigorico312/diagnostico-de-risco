@@ -48,7 +48,7 @@ export default function MeiQuizPage(){
  const [copyState,setCopyState]=useState<'idle'|'copied'|'failed'>('idle');
  const copyFallback=useRef<HTMLInputElement>(null);
  const alive=useRef(true), epoch=useRef(0),heading=useRef<HTMLHeadingElement>(null);
- usePageSeo({title:'Consulta guiada do MEI | Nacional Contabilidade',description:'Informe o CNPJ, confirme os dados e encontre os próximos passos para organizar a situação do MEI. Gratuito, sem cadastro.',path:'/guia-mei'});
+ usePageSeo({title:'Consulta guiada do MEI | Polla Coelho Contabilidade Boutique',description:'Informe o CNPJ, confirme os dados e encontre os próximos passos para organizar a situação do MEI. Gratuito, sem cadastro.',path:'/guia-mei'});
  useEffect(()=>{alive.current=true;const version=epoch.current;api('current').then(async d=>{if(!alive.current||epoch.current!==version)return;if(d.needs_refresh)d=await api('start',{cnpj:d.cnpj});if(alive.current&&epoch.current===version){setCurrent(d);setCnpj(d.cnpj);}}).catch(e=>{if(e.status!==404&&alive.current)setError(e.message);}).finally(()=>{if(alive.current)setBusy(false);});return()=>{alive.current=false;};},[]);
  useEffect(()=>{
   if(!current||!['queued','working'].includes(current.state))return;
@@ -77,7 +77,7 @@ export default function MeiQuizPage(){
  return <div className="mq">
   <a className="mq-skip" href="#quiz">Ir para a consulta</a>
   <header className="mq-header">
-   <a href="/" aria-label="Página inicial da Nacional"><img src="/nacional-contabilidade-logo-topbar.png" alt="Nacional Contabilidade" width="170" height="44" /></a>
+   <a href="/" aria-label="Página inicial da Polla Coelho"><img src="/assets/polla/logo-horizontal-marinho.svg" alt="Polla Coelho Contabilidade Boutique" width="170" height="44" /></a>
    <details className="mq-tools" key={active || current?.state || 'start'}>
     <summary>Ajuda</summary>
     <div className="mq-tools-panel">
@@ -155,7 +155,7 @@ export default function MeiQuizPage(){
     <button type="button" className="mq-primary" disabled={pdfBusy} onClick={download}>{pdfBusy?'Preparando PDF…':'Baixar meu plano em PDF'}</button>
     <details className="mq-review"><summary>Revisar respostas</summary>{order.map(key => <div className="mq-answer" key={key}><strong>{questionData[key].title}</strong><span>{questionData[key].choices.find(([value]) => value === current.answers[key])?.[1]}</span><button type="button" disabled={busy} onClick={() => {setFeedback(null);setEditing(key);}}>Corrigir</button></div>)}</details>
     {current.plan.sources && <details className="mq-sources"><summary>Fontes e atualização</summary><p>Orientações revisadas em {date(current.plan.reviewed_at)}.</p><ul>{current.plan.sources.map(link=><li key={link.url}><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a></li>)}</ul></details>}
-    <details className="mq-optional"><summary>Prefere acompanhamento?</summary><p>O guia é gratuito. Se quiser ajuda individual, você pode conhecer o atendimento da Nacional.</p><a href="/solicitar-atendimento?origem=Quiz%20MEI">Conhecer o atendimento</a></details>
+    <details className="mq-optional"><summary>Prefere acompanhamento?</summary><p>O guia é gratuito. Se quiser ajuda individual, você pode conhecer o atendimento da Polla Coelho.</p><a href="/solicitar-atendimento?origem=Quiz%20MEI">Conhecer o atendimento</a></details>
    </section>}
    {error && <div className="mq-error" role="alert">{error}</div>}
   </main>

@@ -82,7 +82,7 @@ export default function MeiGuidePage() {
     <a className="mg-skip" href="#conteudo-guia">Ir para o conteúdo do guia</a>
     <header className="mg-header">
       <div className="mg-wrap mg-header-inner">
-        <a href="/" aria-label="Página inicial da Nacional"><img src="/nacional-contabilidade-logo-topbar.png" alt="Nacional Contabilidade" width="170" height="44" /></a>
+        <a href="/" aria-label="Página inicial da Polla Coelho"><img src="/assets/polla/logo-horizontal-marinho.svg" alt="Polla Coelho Contabilidade Boutique" width="170" height="44" /></a>
         <nav aria-label="Atalhos do guia"><a href="/guia-mei">Consulta guiada</a><a href="#minha-ficha">Minha ficha</a><a className="mg-download-link" href="/guias/mei/guia-mei-v002.pdf" download>Baixar guia em PDF <span aria-hidden="true">↓</span></a></nav>
       </div>
     </header>
@@ -153,6 +153,6 @@ export default function MeiGuidePage() {
         </div>
       </div>
     </main>
-    <footer className="mg-footer mg-wrap"><span>Nacional Contabilidade · Guia gratuito do MEI</span><a href="/politica-de-privacidade">Política de privacidade</a></footer>
+    <footer className="mg-footer mg-wrap"><span>Polla Coelho Contabilidade Boutique · Guia gratuito do MEI</span><a href="/politica-de-privacidade">Política de privacidade</a></footer>
   </div>;
 }

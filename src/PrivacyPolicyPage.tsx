@@ -10,10 +10,10 @@ export default function PrivacyPolicyPage() {
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     const previousDescription = description?.content;
 
-    document.title = "Política de Privacidade | Nacional Contabilidade";
+    document.title = "Política de Privacidade | Polla Coelho Contabilidade Boutique";
     if (description) {
       description.content =
-        "Saiba como a Nacional Contabilidade trata dados pessoais, contatos, formulários e tecnologias de medição em seu site.";
+        "Saiba como a Polla Coelho Contabilidade Boutique trata dados pessoais, contatos, formulários e tecnologias de medição em seu site.";
     }
 
     return () => {
@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
           <h1>Política de Privacidade</h1>
           <p>
             Esta política explica, em linguagem direta, quais dados podem ser
-            tratados pela Nacional Contabilidade quando você acessa o site ou
+            tratados pela Polla Coelho Contabilidade Boutique quando você acessa o site ou
             entra em contato conosco.
           </p>
         </div>
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
       <section className="privacy-content">
         <div className="preview-container privacy-content__grid">
           <aside>
-            <strong>Nacional Contabilidade</strong>
+            <strong>Polla Coelho Contabilidade Boutique</strong>
             <p>CNPJ 62.560.654/0001-27</p>
             <p>CRC/PA 024335</p>
             <a href="mailto:rodrigorico312@gmail.com">rodrigorico312@gmail.com</a>
@@ -99,7 +99,7 @@ export default function PrivacyPolicyPage() {
               <h2>5. Guia gratuito pelo Instagram</h2>
               <p>
                 Ao comentar a palavra GUIA em uma publicação habilitada da
-                Nacional Contabilidade, você solicita o envio do material no
+                Polla Coelho Contabilidade Boutique, você solicita o envio do material no
                 Direct. Usamos os identificadores do comentário e da publicação,
                 o texto e os dados públicos retornados pela Meta para reconhecer
                 esse pedido, enviar uma resposta privada com o link e publicar
