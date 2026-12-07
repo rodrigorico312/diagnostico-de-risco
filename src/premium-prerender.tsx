@@ -7,6 +7,7 @@ import { searchLandingPages } from "./SearchLandingPage";
 export { premiumMetadata, premiumServices } from "./premium-content";
 export const additionalPublicPaths = [
   "/caucu",
+  "/links",
   ...Object.keys(solutionPages).map(slug => `/solucoes/${slug}`),
   ...Object.keys(searchLandingPages),
 ];

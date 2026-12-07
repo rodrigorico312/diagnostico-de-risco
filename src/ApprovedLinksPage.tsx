@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect } from "react";
+import type { ReactNode } from "react";
+import { usePageSeo } from "./usePageSeo";
 import "./approved-links-page.css";
 
 type LinkKind =
@@ -39,9 +40,11 @@ export default function ApprovedLinksPage({
   items,
   renderIcon,
 }: ApprovedLinksPageProps) {
-  useEffect(() => {
-    document.title = "Rodrigo Coelho | Polla Coelho Contabilidade Boutique";
-  }, []);
+  usePageSeo({
+    title: "Rodrigo Coelho | Polla Coelho Contabilidade Boutique",
+    description: "Encontre os canais de atendimento, os serviços contábeis e as ferramentas da Polla Coelho Contabilidade Boutique.",
+    path: "/links",
+  });
 
   const requestLink = items.find((item) => item.kind === "request")!;
   const switchLink = {

@@ -185,6 +185,18 @@
   ],
   "redirects": [
     {
+      "source": "/links",
+      "has": [{ "type": "host", "value": "nacionalcon.com" }],
+      "destination": "https://pollacoelho.com.br/links",
+      "permanent": true
+    },
+    {
+      "source": "/links",
+      "has": [{ "type": "host", "value": "www.nacionalcon.com" }],
+      "destination": "https://pollacoelho.com.br/links",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.pollacoelho.com.br" }],
       "destination": "https://pollacoelho.com.br/:path*",
@@ -703,11 +715,11 @@
     },
     {
       "source": "/links",
-      "destination": "/index.html"
+      "destination": "/links/index.html"
     },
     {
       "source": "/links/",
-      "destination": "/index.html"
+      "destination": "/links/index.html"
     },
     {
       "source": "/trocar-contador",
