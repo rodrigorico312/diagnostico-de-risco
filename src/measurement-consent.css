@@ -1,0 +1,78 @@
+.nc-cookie-banner {
+  position: fixed;
+  inset: auto 20px max(16px, env(safe-area-inset-bottom)) 20px;
+  z-index: 80;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  max-width: 1080px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  margin-inline: auto;
+  padding: 16px 20px;
+  border: 1px solid var(--pc-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 28px #0b142b1a;
+  color: var(--pc-muted);
+  font: 400 13px/1.5 var(--pc-sans);
+}
+
+.nc-cookie-copy { flex: 1 1 350px; }
+.nc-cookie-copy h2 {
+  margin: 0 0 4px;
+  color: var(--pc-navy);
+  font: 600 16px/1.35 var(--pc-sans);
+}
+.nc-cookie-banner p { margin: 0; }
+.nc-cookie-copy a {
+  display: inline-block;
+  padding-block: 4px;
+  color: var(--pc-navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.nc-cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.nc-cookie-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--pc-navy);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--pc-navy);
+  font: 600 13px/1.35 var(--pc-sans);
+  cursor: pointer;
+}
+.nc-cookie-actions button:hover { background: var(--pc-structure); }
+.nc-cookie-banner :focus-visible { outline: 2px solid var(--pc-accent); outline-offset: 2px; }
+
+.nc-cookie-options { flex: 1 0 100%; border-top: 1px solid var(--pc-border); }
+.nc-cookie-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--pc-border);
+}
+.nc-cookie-option strong { display: block; color: var(--pc-navy); }
+.nc-cookie-option-description { display: block; }
+.nc-cookie-option:has(input) { cursor: pointer; }
+.nc-cookie-option input { flex: none; width: 20px; height: 20px; margin: 0 4px; accent-color: var(--pc-navy); }
+
+@media (max-width: 680px) {
+  .nc-cookie-banner {
+    inset-inline: 12px;
+    padding: 12px;
+    gap: 8px;
+  }
+  .nc-cookie-actions {
+    flex: 1 0 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nc-cookie-actions button:nth-child(3):last-child { grid-column: 1 / -1; }
+}

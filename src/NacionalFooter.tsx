@@ -48,7 +48,7 @@ export default function NacionalFooter({ diagnosticHref, homeHref = "/" }: Props
         <div className="nf-bottom">
           <p>© {new Date().getFullYear()} Polla Coelho Contabilidade Boutique</p>
           <nav aria-label="Privacidade e cookies">
-            <a href="/politica-de-privacidade">Privacidade</a>
+            <a href="/politica-de-privacidade">Política de Privacidade</a>
             <button type="button" onClick={() => window.dispatchEvent(new Event("nc:privacy-settings"))}>Preferências de cookies</button>
           </nav>
         </div>

@@ -131,7 +131,7 @@ body:has(.nc-header) .preview-button--primary, body:has(.nc-header) .approved-sw
   .nc-site.nc-request .nc-request-actions { gap: .5rem; flex-wrap: wrap; }
   .nc-site.nc-request .nc-request-actions > button { margin: 0; }
 }
-.nc-cookie-banner { border-top-color: var(--pc-navy); font-family: var(--pc-sans); }
+
 body .nf-footer {
   background: var(--pc-navy);
   color: #edf0f5;
