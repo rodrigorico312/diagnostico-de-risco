@@ -209,6 +209,18 @@
       "permanent": true
     },
     {
+      "source": "/links/",
+      "has": [{ "type": "host", "value": "pollacoelho.com.br" }],
+      "destination": "https://pollacoelho.com.br/links",
+      "permanent": true
+    },
+    {
+      "source": "/links/",
+      "has": [{ "type": "host", "value": "www.pollacoelho.com.br" }],
+      "destination": "https://pollacoelho.com.br/links",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.pollacoelho.com.br" }],
       "destination": "https://pollacoelho.com.br/:path*",
