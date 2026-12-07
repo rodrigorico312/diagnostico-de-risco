@@ -52,6 +52,6 @@ export function worksheetText(draft: Draft, checkedTitles: string[], date: strin
   const fields = (Object.keys(noteLabels) as NoteKey[]).map(key => `${noteLabels[key]}\n${draft.notes[key].trim() || "Não preenchido."}`);
   return ["MINHA FICHA - GUIA GRATUITO DO MEI", `Conferência: ${date}`, "Base do conteúdo: 26/10/2026", ...fields,
     "Itens que marquei como conferidos", ...(checkedTitles.length ? checkedTitles.map(t => `- ${t}`) : ["Nenhum item marcado."]),
-    "Esta ficha organiza informações e providências. Não é aprovação de elegibilidade.", "Fontes e guia: https://www.nacionalcon.com/guia-mei",
+    "Esta ficha organiza informações e providências. Não é aprovação de elegibilidade.", "Fontes e guia: https://pollacoelho.com.br/guia-mei",
   ].join("\n\n");
 }

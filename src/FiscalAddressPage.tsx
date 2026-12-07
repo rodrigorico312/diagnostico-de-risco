@@ -5,7 +5,7 @@ import { buildServiceRequestUrl } from "./lead-routing";
 import "./preview-home.css";
 import "./fiscal-address-page.css";
 
-const PAGE_URL = "https://www.nacionalcon.com/endereco-fiscal-santarem";
+const PAGE_URL = "https://pollacoelho.com.br/endereco-fiscal-santarem";
 
 type Plan = {
   name: string;
@@ -127,7 +127,7 @@ export default function FiscalAddressPage() {
       provider: {
         "@type": "AccountingService",
         name: "Polla Coelho Contabilidade Boutique",
-        url: "https://www.nacionalcon.com/",
+        url: "https://pollacoelho.com.br/",
         telephone: "+55 93 99210-1980",
         taxID: "62.560.654/0001-27",
         areaServed: ["Santarém", "Pará", "Brasil"],

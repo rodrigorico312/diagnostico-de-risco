@@ -219,8 +219,8 @@ export default function SearchLandingPage({ path }: { path: string }) {
     script.text = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "ProfessionalService", name: "Polla Coelho Contabilidade Boutique", url: "https://www.nacionalcon.com/", telephone: "+55 93 99210-1980", areaServed: ["Santarém", "Pará", "Brasil"] },
-        { "@type": "Service", name: content.category, description: content.description, url: `https://www.nacionalcon.com${content.path}`, provider: { "@type": "ProfessionalService", name: "Polla Coelho Contabilidade Boutique" } },
+        { "@type": "ProfessionalService", name: "Polla Coelho Contabilidade Boutique", url: "https://pollacoelho.com.br/", telephone: "+55 93 99210-1980", areaServed: ["Santarém", "Pará", "Brasil"] },
+        { "@type": "Service", name: content.category, description: content.description, url: `https://pollacoelho.com.br${content.path}`, provider: { "@type": "ProfessionalService", name: "Polla Coelho Contabilidade Boutique" } },
         { "@type": "FAQPage", mainEntity: content.faqs.map((item) => ({ "@type": "Question", name: item.title, acceptedAnswer: { "@type": "Answer", text: item.text } })) },
       ],
     });

@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { parseCookie, stringifySetCookie } from "cookie";
 import { createHmac } from "node:crypto";
+import { PUBLIC_SITE_HOST, PUBLIC_SITE_ORIGIN } from "../services/site-origin.mjs";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const AUTH_ACTIONS = new Set(["login", "confirm"]);
@@ -24,7 +25,10 @@ export function readConfig(env) {
 }
 
 export function assertMutation(request, config) {
-  if (request.headers.origin !== config.origin ||
+  const configuredHost = new URL(config.origin).host;
+  const requestHost = request.headers.host ?? configuredHost;
+  const expectedOrigin = config.secure && requestHost === PUBLIC_SITE_HOST ? PUBLIC_SITE_ORIGIN : config.origin;
+  if (requestHost !== new URL(expectedOrigin).host || request.headers.origin !== expectedOrigin ||
       (request.headers["sec-fetch-site"] && request.headers["sec-fetch-site"] !== "same-origin")) {
     throw new PortalError(403, "Origem não autorizada.");
   }

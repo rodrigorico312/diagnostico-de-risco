@@ -185,6 +185,12 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.pollacoelho.com.br" }],
+      "destination": "https://pollacoelho.com.br/:path*",
+      "permanent": true
+    },
+    {
       "source": "/emissor",
       "destination": "/emissor/",
       "permanent": false

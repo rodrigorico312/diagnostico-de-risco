@@ -3,8 +3,8 @@ import { readFile, writeFile, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { PUBLIC_SITE_ORIGIN as domain } from "../services/site-origin.mjs";
 const temporary = await mkdtemp(path.join(tmpdir(), "nacional-prerender-"));
-const domain = "https://www.nacionalcon.com";
 try {
   await build({ configFile: "vite.config.ts", build: { ssr: "src/premium-prerender.tsx", outDir: temporary, emptyOutDir: false, rollupOptions: { input: "src/premium-prerender.tsx", output: { entryFileNames: "render.mjs" } } }, ssr: { noExternal: ["react", "react-dom", "scheduler"] }, logLevel: "error" });
   const { render, premiumMetadata, additionalPublicPaths } = await import(pathToFileURL(path.join(temporary,"render.mjs")));

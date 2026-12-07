@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { handlePortal, userClient } from "../server/portal.mjs";
+import { PUBLIC_SITE_HOST, PUBLIC_SITE_ORIGIN } from "../services/site-origin.mjs";
 
 const env = {
   PORTAL_ENABLED: "true", PORTAL_ORIGIN: "https://www.nacionalcon.com",
@@ -45,6 +46,20 @@ test("origem externa, Origin ausente e content-type de formulário bloqueiam mut
 test("login por GET e operação desconhecida nunca executam autenticação", async () => {
   const { res, calls } = await run({ method: "GET", url: "/api/client-portal?action=login" });
   assert.equal(res.statusCode, 400); assert.equal(calls, 0);
+});
+test("o novo domínio admite operações da própria origem e mantém a proteção entre domínios", async () => {
+  const client = { auth: { signOut: async () => ({ error: null }) } };
+  const oldHost = new URL(env.PORTAL_ORIGIN).host;
+  for (const [host, origin, status] of [
+    [PUBLIC_SITE_HOST, PUBLIC_SITE_ORIGIN, 200],
+    [oldHost, env.PORTAL_ORIGIN, 200],
+    [PUBLIC_SITE_HOST, env.PORTAL_ORIGIN, 403],
+    [oldHost, PUBLIC_SITE_ORIGIN, 403],
+  ]) {
+    const { res, calls } = await run({ headers: { host, origin, "sec-fetch-site": "same-origin" }, body: { action: "logout" }, client });
+    assert.equal(res.statusCode, status);
+    assert.equal(calls, status === 200 ? 1 : 0);
+  }
 });
 test("limite excedido ou indisponível falha fechado antes de autenticar", async () => {
   for (const limiter of [

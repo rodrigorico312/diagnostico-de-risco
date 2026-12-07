@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect } from "react";
+import { PUBLIC_SITE_ORIGIN } from "../services/site-origin.mjs";
 
 type PageSeo = {
   title: string;
@@ -24,7 +25,7 @@ export function usePageSeo({ title, description, path, image }: PageSeo) {
   const capture = useContext(PageSeoCaptureContext);
   capture?.({ title, description, path, image });
   useEffect(() => {
-    const url = `https://www.nacionalcon.com${path}`;
+    const url = `${PUBLIC_SITE_ORIGIN}${path}`;
     const previousTitle = document.title;
     const descriptionMeta = getOrCreateMeta('meta[name="description"]', "name", "description");
     const ogTitle = getOrCreateMeta('meta[property="og:title"]', "property", "og:title");
@@ -44,7 +45,7 @@ export function usePageSeo({ title, description, path, image }: PageSeo) {
     ogTitle.element.content = title;
     ogDescription.element.content = description;
     ogUrl.element.content = url;
-    if (ogImage) ogImage.element.content = `https://www.nacionalcon.com${image}`;
+    if (ogImage) ogImage.element.content = `${PUBLIC_SITE_ORIGIN}${image}`;
     canonical.rel = "canonical";
     canonical.href = url;
     if (canonicalCreated) document.head.appendChild(canonical);

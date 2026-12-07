@@ -1,6 +1,7 @@
 import { createHmac } from 'node:crypto';
+import { PUBLIC_SITE_ORIGIN } from '../services/site-origin.mjs';
 const routes = {start:['POST','start'],current:['GET','current'],answer:['POST','answer'],delete:['POST','delete'],pdf:['GET','pdf']};
-const origins = new Set(['https://www.nacionalcon.com','https://nacionalcon.com']);
+const origins = new Set(['https://www.nacionalcon.com','https://nacionalcon.com', PUBLIC_SITE_ORIGIN]);
 export default async function handler(req,res) {
  res.setHeader('Cache-Control','private, no-store');
  res.setHeader('X-Content-Type-Options','nosniff');
