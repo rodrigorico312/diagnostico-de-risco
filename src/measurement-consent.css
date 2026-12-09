@@ -49,20 +49,6 @@
 .nc-cookie-actions button:hover { background: var(--pc-structure); }
 .nc-cookie-banner :focus-visible { outline: 2px solid var(--pc-accent); outline-offset: 2px; }
 
-.nc-cookie-options { flex: 1 0 100%; border-top: 1px solid var(--pc-border); }
-.nc-cookie-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-block: 8px;
-  border-bottom: 1px solid var(--pc-border);
-}
-.nc-cookie-option strong { display: block; color: var(--pc-navy); }
-.nc-cookie-option-description { display: block; }
-.nc-cookie-option:has(input) { cursor: pointer; }
-.nc-cookie-option input { flex: none; width: 20px; height: 20px; margin: 0 4px; accent-color: var(--pc-navy); }
-
 @media (max-width: 680px) {
   .nc-cookie-banner {
     inset-inline: 12px;
